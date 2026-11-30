@@ -5,6 +5,7 @@ on:
     paths:
       - 'tuntix/**'
       - 'letterpilot/**'
+      - 'reelx-ai/**'
       - 'index.html'
       - 'manifest.webmanifest'
       - 'sw.js'
