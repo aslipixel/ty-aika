@@ -1,0 +1,20 @@
+{
+  "name": "reelx-ai",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "keep_vars": true,
+  "ratelimits": [
+    {
+      "name": "API_RATE",
+      "namespace_id": "741296",
+      "simple": {
+        "limit": 35,
+        "period": 60
+      }
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}
