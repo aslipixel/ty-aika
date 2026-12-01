@@ -125,12 +125,14 @@ async function rxImportVideo(input){const f=input.files[0];if(!f)return;try{awai
 
 /* Structured scenes, explicit narration and bounded automatic media search. */
 function rxCleanNarration(raw){
- const str=String(raw||'').replace(/<br\s*\/?>/gi,'\n').replace(/\*\*/g,'').trim();
- const speech=[],re=/(?:текст диктора|текст за кадром|голос за кадром|закадровый голос|озвучка|диктор|voiceover|narration)\s*(?:\([^)]{0,70}\))?\s*:\s*«([^»]+)»/gi;
- for(const m of str.matchAll(re))speech.push(m[1].trim());
- const technical=/(?:\d{1,2}:\d{2}|(?:^|[\s|])(?:кадр|сцена|монтаж|музыка|визуал|эффекты?|тайминг|название|текст на экране|переход)\s*(?:[:№#]|\d)|(?:резкий|плавный|быстрый)\s+(?:переход|зум|монтаж)|глитч-эффект|<[^>]+>|\|)/im;
- if(technical.test(str)){if(speech.length&&!speech.some(t=>technical.test(t)))return speech.join('\n');return ''}
- return str.replace(/^[#*]+\s*/gm,'').trim()
+ if(raw&&typeof raw==='object'){if(Array.isArray(raw))return raw.map(rxCleanNarration).filter(Boolean).join('\n');return rxCleanNarration(raw.narration||raw.text||raw.script||raw.facts||raw.content||'')}
+ let str=String(raw||'').replace(/<br\s*\/?>/gi,'\n').replace(/\*\*/g,'').replace(/^\s*```(?:json|text|markdown)?\s*|\s*```\s*$/gi,'').trim();
+ if(/^[{\[]/.test(str)){try{return rxCleanNarration(JSON.parse(str))}catch{}}
+ const label=/^(?:текст диктора|текст за кадром|голос за кадром|закадровый голос|озвучка|диктор|voiceover|narration|текст)\s*(?:\([^)]{0,70}\))?\s*:\s*/i;
+ const tech=/^(?:кадр|сцена|монтаж|музыка|визуал(?:ьный ряд)?|эффекты?|тайминг|название|текст на экране|переход|видеоряд|фон|звук)\s*(?:[:№#]|\d|$)/i;
+ const lines=str.split(/\n+/).map(l=>l.trim().replace(/^[#*]+\s*/,'').replace(/^\s*(?:\[?\d{1,2}:\d{2}(?:\s*[-–—]\s*\d{1,2}:\d{2})?\]?\s*[-–—:]?\s*)/,'').trim());const speech=[],ordinary=[];
+ for(let line of lines){if(!line||/^[-|:\s]+$/.test(line))continue;const marked=label.test(line);if(marked)line=line.replace(label,'').replace(/^[«“"]|[»”"]$/g,'');else if(tech.test(line)||/^\[.*\]$/.test(line)||/^\(.*\)$/.test(line))continue;else if(line.includes('|')){const cells=line.split('|').map(x=>x.trim()).filter(Boolean);const spoken=cells.find(x=>label.test(x));if(spoken)line=spoken.replace(label,'');else continue}line=line.replace(/^(?:факт\s*)?\d{1,2}[.)]\s*/i,'').replace(/^[-•]\s+/,'').replace(/^\s*(?:факт\s+\d+)\s*:\s*/i,'').trim();if(!line||tech.test(line))continue;if(marked)speech.push(line);ordinary.push(line)}
+ return (speech.length?speech:ordinary).join('\n').trim()
 }
 function rxReadingSeconds(text){return rxChunks(text).reduce((sum,c)=>sum+Math.max(1.8,c.split(/\s+/).length/2.1),0)}
 function rxCaptionAt(chunks,t,duration){const weights=chunks.map(c=>Math.max(1.8,c.split(/\s+/).length/2.1)),total=weights.reduce((a,b)=>a+b,0);let elapsed=0;for(let i=0;i<chunks.length;i++){elapsed+=weights[i]*duration/total;if(t<elapsed||i===chunks.length-1)return chunks[i]}return ''}
