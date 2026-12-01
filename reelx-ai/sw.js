@@ -1,15 +1,15 @@
 const scope = self.registration.scope;
 const cachePrefix = 'reelx-shell:' + scope + ':';
-const cacheName = cachePrefix + 'v3';
+const cacheName = cachePrefix + 'v4';
 const shell = [
   'index.html',
-  'manifest.json', 'icon.svg'
+  'manifest.json', 'icon.svg', 'editor.js'
 ].map(file => new URL(file, scope).href);
 const entry = new URL('index.html', scope).href;
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache =>
-    cache.addAll(shell.map(url => new Request(url, { cache: 'reload' })))
+    cache.addAll(shell.map(url => new Request(url, { cache: 'reload' }))).then(()=>self.skipWaiting())
   ));
 });
 
@@ -30,9 +30,9 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   const path = url.origin + url.pathname;
   const isEntry = request.mode === 'navigate' && (path === scope || path === entry);
-  if (!isEntry && !shell.includes(url.href)) return;
+  if (!isEntry && !shell.includes(path)) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    return await cache.match(isEntry ? entry : url.href) || fetch(request);
+    try { const response = await fetch(request); if(response.ok) await cache.put(isEntry ? entry : path,response.clone()); return response; } catch { return await cache.match(isEntry ? entry : path) || Response.error(); }
   })());
 });
