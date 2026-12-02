@@ -25,9 +25,9 @@
 #rxResetLook{background:transparent;font-size:13px;border-color:#485380}
 #rxGradeChoice{color:#edf0ff;font-size:13px;font-weight:650}
 
-.rxSync{margin-top:12px;padding:12px;border:1px solid #354367;border-radius:12px}
+.rxSync{min-inline-size:0;margin-top:12px;padding:12px;border:1px solid #354367;border-radius:12px}
 .rxSync legend{font-weight:650;padding:0 6px}.rxSync output{display:block;font-weight:650;color:#d9ddff;margin:8px 0}
-.rxSync input[type=range]{accent-color:#ada4ff;min-height:28px}.rxSync .rxActions button{font-size:13px;padding:8px}
+.rxSync input[type=range]{accent-color:#ada4ff;min-height:28px}.rxSync .rxActions button{min-width:72px;font-size:13px;padding:8px}
 .rxSync button:disabled{opacity:.48;cursor:default}
 </style><main><h1>▷ ReelX <span>AI</span></h1><div id="view"></div></main><nav id="nav"></nav><script src="./editor.js?v=26"></script><script>
 for(const key of ['reelx-provider','reelx-personal','reelx-pixabay','reelx-owner']){try{const old=sessionStorage.getItem(key);if(old!==null&&localStorage.getItem(key)===null)localStorage.setItem(key,old);sessionStorage.removeItem(key)}catch(e){console.warn('ReelX: credential migration unavailable')}}
