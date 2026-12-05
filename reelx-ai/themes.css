@@ -1,0 +1,37 @@
+/* ReelX themes. "Классическая" = no data-theme attribute (the original look). */
+.rxThemes{margin-top:22px}.rxThemes h2{margin:0 0 10px}
+.rxThemePick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rxThemePick button{display:grid;gap:6px;justify-items:center;padding:8px 6px;font-size:12px;line-height:1.2;min-height:44px}
+.rxThemePick i{display:block;width:100%;height:38px;border-radius:10px;position:relative;border:1px solid rgba(128,128,128,.35)}
+.rxThemePick i b{position:absolute;left:8px;bottom:8px;width:18px;height:18px;border-radius:6px}
+.rxThemePick button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px;font-weight:700}
+
+html[data-theme=midnight]{--bg:#0B0F1E;--surf:#151B2E;--field:#1E2640;--chip:#2A2F55;--text:#F2F4FF;--muted:#A3ACCB;--acc:#8B7BFF;--on:#0B0F1E;--acc2:#3DD6F5;--border:#2A3354;--nav:#151B2Ef5;--font:'Onest';--hfont:'Onest';--htt:none;--r:14px;--rl:20px;color-scheme:dark}
+html[data-theme=gold]{--bg:#FBF6EF;--surf:#FFFFFF;--field:#FFFDF9;--chip:#F3E9DA;--text:#1C1A17;--muted:#5E5649;--acc:#D9A13B;--on:#1C1A17;--acc2:#8A5A12;--border:#E6D8C2;--nav:#FFFFFFf5;--font:'Inter';--hfont:'Oswald';--htt:uppercase;--r:8px;--rl:14px;color-scheme:light}
+html[data-theme=acid]{--bg:#0A0A0A;--surf:#161616;--field:#202020;--chip:#2A2A2A;--text:#F5F5F5;--muted:#A6A6A6;--acc:#C6FF3D;--on:#0A0A0A;--acc2:#C6FF3D;--border:#2E2E2E;--nav:#111111f5;--font:'Inter';--hfont:'Unbounded';--htt:uppercase;--r:6px;--rl:8px;color-scheme:dark}
+html[data-theme=cloud]{--bg:#F2F4F8;--surf:#FFFFFF;--field:#F6F8FC;--chip:#E1E9FF;--text:#0F172A;--muted:#56607A;--acc:#2F6BFF;--on:#FFFFFF;--acc2:#1D4ED8;--border:#DCE2EE;--nav:#FFFFFFf5;--font:'Manrope';--hfont:'Manrope';--htt:none;--r:14px;--rl:22px;color-scheme:light}
+html[data-theme=clay]{--bg:#FFF8F4;--surf:#FFFFFF;--field:#FFFBF8;--chip:#FBE3D6;--text:#231A15;--muted:#5F4D44;--acc:#9C4A1F;--on:#FFFFFF;--acc2:#9C4A1F;--border:#EBD5C8;--nav:#F7E9E0f5;--font:'Roboto';--hfont:'Roboto';--htt:none;--r:12px;--rl:28px;color-scheme:light}
+
+html[data-theme] body{background:var(--bg);color:var(--text);font-family:var(--font),system-ui,sans-serif}
+html[data-theme] h1,html[data-theme] h2,html[data-theme] h3{font-family:var(--hfont),var(--font),system-ui,sans-serif;text-transform:var(--htt);letter-spacing:-.01em}
+html[data-theme] h1 span{color:var(--acc2)}
+html[data-theme] button,html[data-theme] input,html[data-theme] select,html[data-theme] textarea{color:var(--text);border-color:var(--border);background:var(--field);border-radius:var(--r)}
+html[data-theme] input::placeholder,html[data-theme] textarea::placeholder{color:var(--muted)}
+html[data-theme] button.active,html[data-theme] .primary,html[data-theme] button.primary{background:var(--acc);color:var(--on);border:0;font-weight:700}
+html[data-theme] .tile{background:var(--surf);border:1px solid var(--border);box-shadow:none;color:var(--text);border-radius:var(--rl)}
+html[data-theme] .panel,html[data-theme] .rxStep,html[data-theme] .rxAdvanced,html[data-theme] .rxSync{background:var(--surf);border-color:var(--border);border-radius:var(--rl)}
+html[data-theme] .rxStep .rxAdvanced{background:transparent}
+html[data-theme] .rxGrade{border-top-color:var(--border)}
+html[data-theme] nav{background:var(--nav);border-top-color:var(--border);backdrop-filter:blur(10px)}
+html[data-theme] nav button{background:none;color:var(--muted);border-radius:var(--r)}
+html[data-theme] nav button.active{background:var(--chip);color:var(--text);font-weight:700}
+html[data-theme] nav button.active span{color:var(--acc2)}
+html[data-theme] small,html[data-theme] figcaption,html[data-theme] .rxGrade figcaption{color:var(--muted)}
+html[data-theme] summary,html[data-theme] .rxStep summary,html[data-theme] .rxMore summary{color:var(--text)}
+html[data-theme] .rxStep .rxSecondary,html[data-theme] .media a{color:var(--acc2);background:transparent}
+html[data-theme] .rxGradeScreen,html[data-theme] .rxGradeStrip img{background:var(--field)}
+html[data-theme] .rxGradeStrip button[aria-pressed=true]{border-color:var(--acc);background:var(--chip)}
+html[data-theme] .rxGradeAdjust output,html[data-theme] .rxSync output,html[data-theme] #rxGradeChoice{color:var(--text)}
+html[data-theme] input[type=range],html[data-theme] .rxGradeAdjust input[type=range],html[data-theme] .rxSync input[type=range]{accent-color:var(--acc)}
+html[data-theme] #rxResetLook{border-color:var(--border);background:transparent}
+html[data-theme] nav button:focus-visible,html[data-theme] summary:focus-visible{outline-color:var(--acc)}
