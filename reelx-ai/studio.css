@@ -216,3 +216,17 @@ html,body{background:#000;font-family:Manrope,-apple-system,system-ui,sans-serif
 .ed-frame .ed-empty-add::before{color:#0A84FF}
 .ed-window .ed-option[aria-pressed=true]{color:#64B5FF;border-color:#0A84FF}
 .ed-clip-tools .ed-clip-close{color:#64B5FF}
+/* Visible tool dock: the four editing tools stay one tap away at the bottom. */
+.ed-dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(28,28,30,.96);border-top:1px solid #38383A;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.ed-dock button,.ed-shell .ed-dock button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:54px;margin:0;padding:4px 2px;border:0;border-radius:12px;background:transparent;color:#C7C7CC;font-size:12px;font-weight:600;width:auto}
+.ed-dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ed-dock button[aria-pressed=true],.ed-shell .ed-dock button[aria-pressed=true]{color:#0A84FF;background:#0B2A4A}
+.ed-dock button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+body[data-studio=true] .ed-shell{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.ed-shell .ed-inspect,.ed-inspect{bottom:calc(76px + env(safe-area-inset-bottom))}
+.ed-shell input[type=checkbox],.ed-dialog input[type=checkbox],.ed-inspect input[type=checkbox]{accent-color:#0A84FF}
+.ed-shell button:focus-visible,.ed-head button:focus-visible,.ed-shell summary:focus-visible,.ed-window button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+.ed-inspect details>summary+label,.ed-window details>summary+label{display:block;margin-top:8px}
+.ed-window input[type=range],.ed-shell input[type=range]{accent-color:#0A84FF}
+.ed-window .rxSync output,.ed-window #rxGradeChoice,.ed-window .rxGradeAdjust output,.ed-window summary{color:#64B5FF}
+.ed-window .rxSync{border-color:#38383A}

@@ -1,5 +1,5 @@
 let edTime=0,edPlayback=0,edAudio=null,edAudioUrl='',edAudioLength=0,edCached=null,edScrubbing=false;
-let edActive='',edTimer=0,edRevision=0,edGuides=false;
+let edActive='',edTimer=0,edRevision=0,edGuides=false,edIntroTopic='';
 let edPageEvents,edObserver;
 const edPreviousRender=render;
 const edNode=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label)e.textContent=label;return e};
@@ -39,7 +39,7 @@ function edHeader(){
  back.setAttribute('aria-label','Вернуться к монтажу');brand.append(edNode('span','','▶'),document.createTextNode('ReelX Studio'));
  menu.append(edWindowHead('Меню',()=>menu.close()),edBtn('Параметры файла','',()=>{menu.close();edShow($('edSettingsDialog'))}),edBtn('Мои проекты','',()=>{menu.close();go('Проекты')}),edBtn('Подключения','',()=>{menu.close();go('Настройки')}),edBtn('Главная','',()=>{menu.close();go('Главная')}));
  const more=edBtn('•••','ed-go',()=>edShow(menu));more.id='edMenuButton';more.setAttribute('aria-label','Меню');
- const exportBtn=edBtn('Создать','ed-export',edBuildVideo);exportBtn.id='edBuild';
+ const exportBtn=edBtn('Экспорт','ed-export',edBuildVideo);exportBtn.id='edBuild';
  back.setAttribute('aria-label','На главную');back.onclick=()=>go('Главная');header.append(back,brand,more,menu);if(page==='Создать')header.append(exportBtn);
  document.querySelector('.ed-head')?.remove();document.querySelector('main').prepend(header);
 }
@@ -57,8 +57,8 @@ function edLayout(){
   pane.append(head);inspector.append(pane);panels[id]=pane;
   const tab=edBtn(title,'',()=>{if(menu.open)menu.close();activate(id)});tab.id='edTab-'+id;tab.setAttribute('aria-controls',pane.id);menu.insertBefore(tab,settingsAction);
  }
- function activate(id){if(id)edActive=id;else edActive='';for(const [k] of items){panels[k].hidden=k!==id;$('edTab-'+k)?.setAttribute('aria-expanded',String(k===id))}if(id){inspector.setAttribute('aria-label',items.find(([k])=>k===id)[1]);edShow(inspector)}else if(inspector.open)inspector.close();inspector.scrollTop=0;edSchedule()}
- inspector.addEventListener('close',()=>{edActive='';for(const [k] of items)$('edTab-'+k)?.setAttribute('aria-expanded','false');$('edMenuButton')?.focus()});
+ function activate(id){if(id)edActive=id;else edActive='';for(const [k] of items){panels[k].hidden=k!==id;$('edTab-'+k)?.setAttribute('aria-expanded',String(k===id));$('edDock-'+k)?.setAttribute('aria-pressed',String(k===id))}if(id==='text'&&!draftField.value.trim()){const aiBox=[...panels.text.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Создать текст с ИИ');if(aiBox)aiBox.open=true}if(id){inspector.setAttribute('aria-label',items.find(([k])=>k===id)[1]);edShow(inspector)}else if(inspector.open)inspector.close();inspector.scrollTop=0;edSchedule()}
+ inspector.addEventListener('close',()=>{edActive='';for(const [k] of items){$('edTab-'+k)?.setAttribute('aria-expanded','false');$('edDock-'+k)?.setAttribute('aria-pressed','false')}$('edMenuButton')?.focus()});
  const move=(host,...nodes)=>host.append(...nodes.filter(Boolean));
  const draftLabel=v.querySelector('label[for="draft"]');draftLabel.textContent='Мой текст';draftField.placeholder='Вставь или напиши свой текст для ролика';
  const scriptCopy=script.querySelector('.rxActions');const saveBtn=scriptCopy.firstElementChild;
@@ -72,7 +72,7 @@ function edLayout(){
  const ai=edDetails('Создать текст с ИИ');
  for(const id of ['topic','prompt','preset','rxLength'])move(ai,v.querySelector('label[for="'+id+'"]'),$(id));
  // Quiz format also uses the same controls and renders in the single workspace.
- $('rxScriptMake').hidden=true;move(ai,$('rxDifficulty'),$('rxScriptMake'),script.querySelector('.rxSecondary'),$('results'));
+ $('rxScriptMake').textContent='✦ Написать текст по теме';move(ai,$('rxDifficulty'),$('rxScriptMake'),script.querySelector('.rxSecondary'),$('results'));
  $('rxQuizPlay').onclick=()=>edToggle(true);
  move(panels.text,draftLabel,draftField,scriptCopy,$('status'),ai,$('rxQuizSlot'));
  const file=$('rxUploadMedia');const fLabel=v.querySelector('label[for="rxUploadMedia"]');fLabel.textContent='Мой фон · фото или видео';
@@ -107,6 +107,10 @@ function edLayout(){
  if(!draftField.value.trim()&&!createState.prompt&&preset===presets[0]){$('preset').value=presets.at(-1);preset=$('preset').value;$('preset').dispatchEvent(new Event('change'))}
  if(rxStyle.bg==='none'&&!rxAssets.some(a=>a.selected)){$('rxStyleBg').value='animated';rxStyle.bg='animated';}
  const timeline=edTimeline();stage.after(timeline);
+ const dockIcons={text:'<path d="M5 6h14M12 6v13M9 19h6"/>',media:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/>',voice:'<path d="M12 4a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',style:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'};
+ const dock=edNode('div','ed-dock');dock.setAttribute('role','toolbar');dock.id='edDock';dock.setAttribute('aria-label','Инструменты монтажа');
+ for(const [id,title] of items){const b=edBtn('','',()=>activate(id));b.id='edDock-'+id;b.setAttribute('aria-controls','ed-'+id);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+dockIcons[id]+'</svg>';b.append(edNode('span','',title));dock.append(b)}
+ shell.append(dock);
  const addFirst=edBtn('Добавить фото или видео','ed-empty-add',()=>$('edFilmRow').querySelector('input').click());addFirst.id='edFirst';viewport.append(addFirst);
  $('rxVoice').addEventListener('change',()=>edSetAudio($('rxVoice').files[0]));if($('rxVoice').files[0])edSetAudio($('rxVoice').files[0]);
  $('rxVoiceSource').addEventListener('change',()=>edSetAudio($('rxVoiceSource').value==='upload'?$('rxVoice').files[0]:null));
@@ -114,7 +118,7 @@ function edLayout(){
  $('rxCreate').addEventListener('click',()=>edPause(),{capture:true});
  const musicBox=edNode('label','ed-music-toggle');
  const themeMusic=edNode('input');themeMusic.type='checkbox';themeMusic.id='edThemeMusic';themeMusic.checked=true;
- musicBox.append(themeMusic,document.createTextNode('Музыка темы'));panels.voice.prepend(musicBox);
+ musicBox.append(themeMusic,document.createTextNode('Музыка темы'));panels.voice.querySelector('.ed-window-head').after(musicBox);
  for(const id of ['edThemeMusic','rxMusic','rxVolume'])$(id).addEventListener('input',()=>{if(edPlayback)reelStartMonitor()});
  edThemePanel(panels.style);
  v.addEventListener('reelx-background',e=>{
@@ -137,6 +141,8 @@ function edLayout(){
  function edInput(e){if(e.target.id==='draft'&&e.target.value.trim())$('rxCaptions').checked=true;if(watched.has(e.target.id)||e.target.closest('#rxQuizFields,#rxList')){if(!rxBusy)edClearOutput();edSchedule()}}
  const observe=edObserver=new MutationObserver(edSchedule);
  for(const id of ['rxList','media','rxSceneList','rxStyleStatus','status','rxQuizFields'])if($(id))observe.observe($(id),{childList:true,subtree:true,characterData:true});
+ // A topic typed on the home screen opens the text tool once, with AI writing ready.
+ if(createState.prompt&&!draftField.value.trim()&&!edActive&&edIntroTopic!==createState.prompt){edIntroTopic=createState.prompt;activate('text')}
  edSchedule();
 }
 function edDuration(){return Math.max(.1,edAudioLength||Math.max(duration, $('rxMode')?.value==='quiz'?0:rxReadingSeconds(rxNarrationText()))||30)}

@@ -52,6 +52,7 @@
   const el=document.getElementById('rxHomeTopic');
   const v=(el&&el.value.trim())||trendTopic;
   if(v)createState.prompt=v;
+  if(preset===presets[0])preset=presets.at(-1);
   go('Создать');
  };
  window.rxHomeDur=function(b){duration=DURS[(DURS.indexOf(duration)+1)%DURS.length]||30;b.textContent=duration+' сек'};
