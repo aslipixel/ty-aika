@@ -26,14 +26,14 @@ html #rxResetLook{border-color:var(--border);background:transparent}
 html h1,html h2,html h3{font-weight:800;letter-spacing:-.02em}
 
 /* Bottom menu: floating glass bar */
-html nav{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;height:66px;padding:0 6px;border:1px solid var(--border);border-radius:24px;background:rgba(20,24,58,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);align-items:center;justify-content:space-around}
+html nav{left:0;right:0;bottom:0;max-width:none;margin:0;height:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--border);border-radius:22px 22px 0 0;background:#11153A;align-items:center;justify-content:space-around;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
 nav button,html nav button{display:grid;place-items:center;width:52px;height:52px;flex:0 0 52px;max-width:none;padding:0;border:0;border-radius:16px;background:none;color:var(--muted)}
 nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.active,html nav button.active{background:none;color:var(--acc2)}
 nav button.rxNavPlus,html nav button.rxNavPlus{background:var(--grad);color:var(--on);border-radius:18px}
 nav button.rxNavPlus svg{stroke-width:2.4}
 nav button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
-main{padding-bottom:110px}
+main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 
 /* Home */
 main>h1{display:none}
@@ -108,7 +108,7 @@ html .rxFeedTabs button{background:transparent;color:#fff;border:0}
 .rxFeedSide button,html .rxFeedSide button{display:grid;justify-items:center;gap:4px;margin:0;padding:0;border:0;background:none;color:#fff;font-size:11px;font-weight:600;min-height:0;width:auto}
 .rxFeedSide button svg{width:44px;height:44px;padding:11px;border-radius:50%;background:rgba(255,255,255,.16);box-sizing:border-box}
 .rxFeedSide button[aria-pressed=true] svg{fill:#FF7AC8;stroke:#FF7AC8}
-.rxFeedBody{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+.rxFeedBody{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 16px calc(92px + env(safe-area-inset-bottom))}
 .rxFeedBody h2,html .rxFeedBody h2{margin:0 76px 8px 0;font-family:Manrope,sans-serif;text-transform:none;font-size:28px;line-height:1.12;font-weight:800;color:#fff;letter-spacing:-.02em}
 .rxFeedHook{margin:0 76px 12px 0;font-size:15px;line-height:1.35;color:rgba(255,255,255,.85)}
 .rxFeedMeta{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:15px;font-weight:700}
