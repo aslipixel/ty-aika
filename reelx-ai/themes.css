@@ -65,3 +65,44 @@ html[data-theme] .rxTrendCard{background:var(--surf);border-color:var(--border);
 html[data-theme] .rxTrendCard video,html[data-theme] .rxTrendNoVideo{background:var(--field)}
 html[data-theme] .rxTrendRank,html[data-theme] .rxTrendTpl em{color:var(--acc2)}
 html[data-theme] .rxTrendTeaser{background:var(--surf);border:1px solid var(--acc)}
+
+/* Trends feed (Reels-style template feed). Same look in every theme. */
+.rxFeed{position:fixed;top:0;left:0;right:0;bottom:80px;z-index:5;background:linear-gradient(180deg,#1f2747 0%,#0d1126 60%,#070912 100%);color:#fff;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;max-width:680px;margin:0 auto;overflow:hidden}
+.rxFeed button{font-family:inherit}
+.rxFeedTop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+.rxFeedRound{position:relative;flex:0 0 44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;cursor:pointer}
+.rxFeedRound select{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.rxFeed svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rxFeedTabs{flex:1;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.35)}
+.rxFeedTabs button{flex:1;margin:0;min-height:36px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:15px;font-weight:600;padding:0 10px}
+html[data-theme] .rxFeedTabs button{background:transparent;color:#fff;border:0}
+.rxFeedTabs button[aria-pressed=true],html[data-theme] .rxFeedTabs button[aria-pressed=true]{background:#fff;color:#0d1126}
+.rxFeedRegion{flex:0 0 44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:13px;font-weight:700}
+.rxFeedBars{position:absolute;z-index:3;left:16px;right:16px;top:calc(68px + env(safe-area-inset-top));display:flex;gap:4px}
+.rxFeedBars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28)}
+.rxFeedBars i.on{background:#fff}
+.rxFeedScroll{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.rxFeedScroll::-webkit-scrollbar{display:none}
+.rxFeedSlide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:radial-gradient(circle at 50% 38%,#2c3560 0,#121734 55%,#080a16 100%)}
+.rxFeedSlide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rxFeedShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,18,.55) 0,rgba(7,9,18,0) 22%,rgba(7,9,18,0) 40%,rgba(7,9,18,.88) 78%)}
+.rxFeedSide{position:absolute;right:12px;top:calc(100px + env(safe-area-inset-top));z-index:2;display:grid;gap:10px}
+.rxFeedSide button,html[data-theme] .rxFeedSide button{display:grid;justify-items:center;gap:4px;margin:0;padding:0;border:0;background:none;color:#fff;font-size:11px;font-weight:600;min-height:0;width:auto}
+.rxFeedSide button svg{width:44px;height:44px;padding:11px;border-radius:50%;background:rgba(255,255,255,.16);box-sizing:border-box}
+.rxFeedSide button[aria-pressed=true] svg{fill:var(--acc,#F7D154);stroke:var(--acc,#F7D154)}
+.rxFeedBody{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 16px 14px}
+.rxFeedBody h2,html[data-theme] .rxFeedBody h2{margin:0 76px 8px 0;font-family:Inter,system-ui,sans-serif;text-transform:none;font-size:28px;line-height:1.12;font-weight:800;color:#fff;letter-spacing:-.02em}
+.rxFeedHook{margin:0 76px 12px 0;font-size:15px;line-height:1.35;color:rgba(255,255,255,.85)}
+.rxFeedMeta{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:15px;font-weight:700}
+.rxFeedBadge{background:var(--acc,#F7D154);color:var(--on,#14140f);font-size:12px;font-weight:800;text-transform:uppercase;padding:4px 8px;border-radius:6px}
+.rxFeedStat{margin:0 0 12px;font-size:14px;color:rgba(255,255,255,.75)}
+.rxFeedActions{display:flex;gap:12px}
+.rxFeedMake,html[data-theme] .rxFeedMake{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:52px;border:0;border-radius:16px;background:var(--acc,#F7D154);color:var(--on,#14140f);font-size:17px;font-weight:800}
+.rxFeedMake svg{width:20px;height:20px}
+.rxFeedPlus,html[data-theme] .rxFeedPlus{flex:0 0 52px;height:52px;margin:0;padding:0;display:grid;place-items:center;border:1px solid rgba(255,255,255,.45);border-radius:16px;background:transparent;color:#fff}
+.rxFeedHint{margin:10px 0 0;text-align:center;font-size:12px;line-height:1.4;color:rgba(255,255,255,.6)}
+.rxFeedEmpty{flex:1;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
+.rxFeedEmpty .rxFeedMake{flex:none;padding:0 28px}
+.rxFeedSpin{width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--acc,#F7D154);animation:rxSpin 1s linear infinite}
+@keyframes rxSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rxFeedSpin{animation:none}}

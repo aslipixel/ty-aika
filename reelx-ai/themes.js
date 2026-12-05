@@ -9,7 +9,7 @@
   {id:'clay',name:'Material Clay',bg:'#FFF8F4',acc:'#9C4A1F',meta:'#FFF8F4',font:'Roboto:wght@400;500;700'}
  ];
  const KEY='reelx-theme';
- function current(){try{return localStorage.getItem(KEY)||'classic'}catch(e){return 'classic'}}
+ function current(){try{return localStorage.getItem(KEY)||'acid'}catch(e){return 'acid'}}
  function apply(id){
   const t=THEMES.find(x=>x.id===id)||THEMES[0];
   const root=document.documentElement;
