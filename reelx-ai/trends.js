@@ -47,7 +47,7 @@
     '<p class="rxFeedHook">«'+h(it.hook)+'»</p>'+
     '<p class="rxFeedMeta"><span class="rxFeedBadge">Шаблон</span>'+h(it.template)+' · 30 сек</p>'+
     (it.metric?'<p class="rxFeedStat">'+h(it.metric)+'</p>':'')+
-    '<div class="rxFeedActions"><button type="button" class="rxFeedMake" onclick="rxTrendUse('+i+')">'+ico.wand+'Сделать такой же</button><button type="button" class="rxFeedPlus" aria-label="Свой ролик с нуля" onclick="go(\'Создать\')">'+ico.plus+'</button></div>'+
+    '<div class="rxFeedActions"><button type="button" class="rxFeedMake" onclick="rxTrendUse('+i+')">'+ico.wand+'Сделать такой же</button></div>'+
     '<p class="rxFeedHint">'+(i<st.data.items.length-1?'Свайп вверх — следующий шаблон':h(st.data.regionName)+' · обновлено '+h(when(st.data.generatedAt))+'<br>Источники: Google Trends, Википедия. Видео: Pixabay.')+'</p>'+
    '</div></article>';
  }
@@ -83,6 +83,7 @@
  };
  window.rxTrendSet=function(k,v){st[k]=v;if(k==='region')store.set('reelx-trend-region',v);load()};
  window.rxTrendLoad=load;
+ window.rxTrendPeek=async function(){const r=await fetch(API+'?region='+st.region+'&period=day');if(!r.ok)return '';const d=await r.json();return d.items&&d.items[0]?d.items[0].title:''};
  window.rxTrendUse=function(i){
   const it=st.data&&st.data.items&&st.data.items[i];if(!it)return;
   const idx=TEMPLATE_PRESET[it.template];
