@@ -1,9 +1,9 @@
 const scope = self.registration.scope;
 const cachePrefix = 'reelx-shell:' + scope + ':';
-const cacheName = cachePrefix + 'v36';
+const cacheName = cachePrefix + 'v37';
 const shell = [
   'index.html',
-  'manifest.json', 'icon.svg', 'editor.js', 'themes.css', 'home.js', 'trends.js'
+  'manifest.json', 'icon.svg', 'editor.js', 'themes.css', 'studio.html', 'studio.css', 'studio-workspace.js', 'montage-themes.js', 'home.js', 'trends.js'
 ].map(file => new URL(file, scope).href);
 const entry = new URL('index.html', scope).href;
 
@@ -36,3 +36,4 @@ self.addEventListener('fetch', event => {
     try { const response = await fetch(request); if(response.ok) await cache.put(isEntry ? entry : path,response.clone()); return response; } catch { return await cache.match(isEntry ? entry : path) || Response.error(); }
   })());
 });
+
