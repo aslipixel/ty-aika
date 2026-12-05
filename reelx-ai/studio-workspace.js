@@ -6,10 +6,38 @@ const edNode=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.clas
 function edBtn(label,cls,fn){const b=edNode('button',cls,label);b.type='button';b.onclick=fn;return b}
 function edDetails(label,...children){const d=edNode('details');d.append(edNode('summary','',label),...children.filter(Boolean));return d}
 function edShow(d){if(!d.open)d.showModal()}
+function edWindowHead(title,onClose){
+ const head=edNode('header','ed-window-head'),close=edBtn('×','ed-window-close',onClose);
+ close.setAttribute('aria-label','Закрыть');head.append(edNode('h2','',title),close);return head;
+}
+function edChooseOption(select){
+ if(select.disabled||select.multiple||select.size>1)return;
+ const title=select.getAttribute('aria-label')||select.labels?.[0]?.firstChild?.textContent?.trim()||'Выбор';
+ const picker=edNode('dialog','ed-window ed-option-window');picker.setAttribute('aria-label',title);
+ const head=edWindowHead(title,()=>picker.close()),list=edNode('div','ed-option-list');
+ for(const option of select.options){
+  if(option.hidden)continue;
+  const row=edBtn(option.label,'ed-option',()=>{
+   if(!option.selected){select.selectedIndex=option.index;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}))}
+   picker.close();
+  });
+  row.disabled=option.disabled||Boolean(option.closest('optgroup')?.disabled);row.setAttribute('aria-pressed',String(option.selected));list.append(row);
+ }
+ picker.append(head,list);document.body.append(picker);picker.addEventListener('close',()=>{picker.remove();if(select.isConnected)select.focus()},{once:true});edShow(picker);
+ list.querySelector('[aria-pressed="true"]')?.focus();
+}
+function edInstallPickers(root){
+ const options={capture:true,signal:edPageEvents.signal};
+ const choose=e=>{const el=e.target;if(!(el instanceof HTMLSelectElement)||el.multiple||el.size>1)return;
+  if(e.type==='keydown'&&!['Enter',' ','ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();e.stopPropagation();if(!document.querySelector('.ed-option-window[open]'))edChooseOption(el);
+ };
+ root.addEventListener('pointerdown',choose,options);root.addEventListener('click',choose,options);root.addEventListener('keydown',choose,options);
+}
 function edHeader(){
- const header=edNode('header','ed-head'),brand=edNode('div','ed-brand'),menu=edNode('dialog','ed-menu'),back=edBtn('←','ed-go',()=>go('Создать'));
+ const header=edNode('header','ed-head'),brand=edNode('div','ed-brand'),menu=edNode('dialog','ed-menu ed-window'),back=edBtn('←','ed-go',()=>go('Создать'));
  back.setAttribute('aria-label','Вернуться к монтажу');brand.append(edNode('span','','▶'),document.createTextNode('ReelX Studio'));
- menu.append(edNode('h2','','Меню'),edBtn('Параметры файла','',()=>{menu.close();edShow($('edSettingsDialog'))}),edBtn('Мои проекты','',()=>{menu.close();go('Проекты')}),edBtn('Подключения','',()=>{menu.close();go('Настройки')}),edBtn('Главная','',()=>{menu.close();go('Главная')}),edBtn('Закрыть','',()=>menu.close()));
+ menu.append(edWindowHead('Меню',()=>menu.close()),edBtn('Параметры файла','',()=>{menu.close();edShow($('edSettingsDialog'))}),edBtn('Мои проекты','',()=>{menu.close();go('Проекты')}),edBtn('Подключения','',()=>{menu.close();go('Настройки')}),edBtn('Главная','',()=>{menu.close();go('Главная')}));
  const more=edBtn('•••','ed-go',()=>edShow(menu));more.id='edMenuButton';more.setAttribute('aria-label','Меню');
  const exportBtn=edBtn('Создать','ed-export',edBuildVideo);exportBtn.id='edBuild';
  back.setAttribute('aria-label','На главную');back.onclick=()=>go('Главная');header.append(back,brand,more,menu);if(page==='Создать')header.append(exportBtn);
@@ -17,19 +45,20 @@ function edHeader(){
 }
 function edLayout(){
  const v=$('view'),script=$('rxScriptTitle').parentElement,editor=$('rxEditor'),exp=$('rxExportTitle').parentElement,voice=$('rxVoiceSource').closest('details'),media=$('rxMaterialsStep'),format=$('rxFormat'),voicePane=$('rxSpeechText'),frame=$('rxFrameField'),draftField=$('draft');
- const shell=edNode('div','ed-shell'),stage=edNode('section','ed-stage'),meta=edNode('div','ed-meta'),viewport=edNode('div','ed-frame'),scene=edNode('div','ed-scene'),safe=edNode('div','ed-safe'),canvas=edNode('canvas'),foot=edNode('div','ed-preview-tools'),inspector=edNode('section','ed-inspect'),dialog=edNode('dialog','ed-dialog');
+ const shell=edNode('div','ed-shell'),stage=edNode('section','ed-stage'),meta=edNode('div','ed-meta'),viewport=edNode('div','ed-frame'),scene=edNode('div','ed-scene'),safe=edNode('div','ed-safe'),canvas=edNode('canvas'),foot=edNode('div','ed-preview-tools'),inspector=edNode('dialog','ed-inspect ed-window'),dialog=edNode('dialog','ed-dialog ed-window');
  meta.append(edNode('strong','','Просмотр'),edNode('span','ed-tag','9:16'));meta.lastChild.id='edRatio';
  canvas.id='edCanvas';canvas.setAttribute('aria-label','Предпросмотр кадра и титров');safe.id='edSafe';safe.hidden=!edGuides;safe.append(edNode('span','','Зона для титров'));
  scene.append(canvas,safe);viewport.append(scene);
  const msg=edNode('small','','');msg.id='edPreviewStatus';const guides=edBtn('Зона титров','',()=>{edGuides=!edGuides;safe.hidden=!edGuides;guides.setAttribute('aria-pressed',String(edGuides))});guides.setAttribute('aria-pressed',String(edGuides));const reroll=edBtn('Другой фон','',()=>{const parts=edFilmParts(edFilmAssets(),edDuration());edChooseBackground(edFilmSelected||parts.find(p=>edTime<p.start+p.span)?.asset,edAutoActive)});reroll.id='edNewBg';const stockStatus=edNode('small');stockStatus.id='edStockStatus';stockStatus.setAttribute('role','status');foot.append(msg,reroll,guides);stage.append(meta,viewport,foot);foot.append(stockStatus);
  const items=[['text','Текст'],['media','Медиа'],['voice','Звук'],['style','Автомонтаж']];
- const menu=document.querySelector('.ed-menu'),settingsAction=menu.querySelector('button');
+ const menu=document.querySelector('.ed-menu'),settingsAction=menu.querySelector(':scope > button');
  const panels={};for(const [id,title] of items){
-  const pane=edNode('div','ed-pane');pane.id='ed-'+id;const head=edNode('div','ed-pane-head'),close=edBtn('Закрыть','ed-close',()=>{activate('');$('edMenuButton').focus()});
-  head.append(edNode('h2','',title),close);pane.append(head);inspector.append(pane);panels[id]=pane;
+  const pane=edNode('div','ed-pane');pane.id='ed-'+id;const head=edWindowHead(title,()=>inspector.close());
+  pane.append(head);inspector.append(pane);panels[id]=pane;
   const tab=edBtn(title,'',()=>{if(menu.open)menu.close();activate(id)});tab.id='edTab-'+id;tab.setAttribute('aria-controls',pane.id);menu.insertBefore(tab,settingsAction);
  }
- function activate(id){if(id)edActive=id;else edActive='';for(const [k] of items){panels[k].hidden=k!==id;$('edTab-'+k)?.setAttribute('aria-expanded',String(k===id))}inspector.hidden=!id;inspector.scrollTop=0;edSchedule()}
+ function activate(id){if(id)edActive=id;else edActive='';for(const [k] of items){panels[k].hidden=k!==id;$('edTab-'+k)?.setAttribute('aria-expanded',String(k===id))}if(id){inspector.setAttribute('aria-label',items.find(([k])=>k===id)[1]);edShow(inspector)}else if(inspector.open)inspector.close();inspector.scrollTop=0;edSchedule()}
+ inspector.addEventListener('close',()=>{edActive='';for(const [k] of items)$('edTab-'+k)?.setAttribute('aria-expanded','false');$('edMenuButton')?.focus()});
  const move=(host,...nodes)=>host.append(...nodes.filter(Boolean));
  const draftLabel=v.querySelector('label[for="draft"]');draftLabel.textContent='Мой текст';draftField.placeholder='Вставь или напиши свой текст для ролика';
  const scriptCopy=script.querySelector('.rxActions');const saveBtn=scriptCopy.firstElementChild;
@@ -66,11 +95,11 @@ function edLayout(){
  if(styleManual)styleManual.querySelector('summary').textContent='Цвет титров и другие настройки';
  // Essentials are shown in the modal; the preview remains in place on the main screen.
  const qLabel=$('rxQuality').previousElementSibling;qLabel.append($('rxQuality'));
- const dlgTitle=edNode('div','ed-pane-head');dlgTitle.append(edNode('h2','','Создание ролика'),edBtn('Закрыть','',()=>{if(!rxBusy&&!$('edBuild').disabled)dialog.close()}));
- const settings=edNode('dialog','ed-dialog');settings.id='edSettingsDialog';settings.append(edNode('h2','','Параметры файла'),$('rxAspect').parentElement,$('rxQuality').parentElement,format.parentElement,edBtn('Готово','',()=>settings.close()));dialog.id='edExportDialog';$('rxCreate').hidden=true;dialog.append(dlgTitle,$('rxCreate'),$('rxStop'),$('rxProgress'),$('rxStatus'),$('rxCanvas'),$('rxOutput'),$('rxDownload'),edDetails('Проверка производительности',$('rxBenchmark'),$('rxBenchmarkResult')));
+ const dlgTitle=edWindowHead('Создание ролика',()=>{if(!rxBusy&&!$('edBuild').disabled)dialog.close()});
+ const settings=edNode('dialog','ed-dialog ed-window');settings.id='edSettingsDialog';settings.append(edWindowHead('Параметры файла',()=>settings.close()),$('rxAspect').parentElement,$('rxQuality').parentElement,format.parentElement);dialog.id='edExportDialog';$('rxCreate').hidden=true;dialog.append(dlgTitle,$('rxCreate'),$('rxStop'),$('rxProgress'),$('rxStatus'),$('rxCanvas'),$('rxOutput'),$('rxDownload'),edDetails('Проверка производительности',$('rxBenchmark'),$('rxBenchmarkResult')));
  dialog.addEventListener('cancel',e=>{if(rxBusy||$('edBuild').disabled)e.preventDefault()});
  const stash=edNode('div');stash.hidden=true;move(stash,script,editor,exp);
- v.replaceChildren(shell,dialog,settings,stash);shell.append(stage,inspector);
+ v.replaceChildren(shell,inspector,dialog,settings,stash);shell.append(stage);edInstallPickers(v);
  $('rxCreate').textContent='Создать файл';$('rxDownload').classList.add('ed-dl');
  $('rxCreate').addEventListener('click',()=>{if($('rxMode').value==='standard'&&!rxAssets.some(a=>a.selected&&rxAllowedKind(a.kind,$('background').value))&&rxStyle.bg==='none')activate('media');const s=$('rxVoiceSource').value;if(s==='upload'&&!$('rxVoice').files.length||rxIsTts(s)&&!rxSpeech)activate('voice')});
  // Existing editor functions still use their original elements and IDs.
@@ -318,6 +347,7 @@ function edThemePanel(host){
   if(rxStyle.bg!=='own'){rxStyle.bg='animated';rxStyle.url='';$('rxStyleBg').value='animated'}
   edInvalidateFrame();refresh();edClockUpdate();
   if(useStock)edChooseBackground(autoFilms,p,true);
+  host.closest('dialog')?.close();
  }
  function showFamily(){
   const themes=family.value==='user'?reelImported(reelUserThemes()):edAutoThemes.filter(t=>(t.family||'classic')===family.value);
@@ -340,7 +370,7 @@ function edThemePanel(host){
  }
  family.value=selected.family||'classic';
  family.onchange=showFamily;showFamily();refresh();
- host.querySelector('.ed-pane-head').after(family,rail,note,library,status);
+ host.querySelector('.ed-window-head').after(family,rail,note,library,status);
 }
 
 let edStockRevision=0,edStockPending=false;

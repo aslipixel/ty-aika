@@ -161,3 +161,31 @@ body[data-studio=true] nav,body[data-studio=true] main>h1{display:none!important
  .ed-shell:has(.ed-inspect:not([hidden])){grid-template-rows:minmax(0,1fr) auto minmax(0,min(30dvh,250px))}
  .ed-shell .ed-inspect{grid-area:3/1;height:100%;max-height:100%}
 }
+
+/* The studio uses the same window and control framing for every editing tool. */
+body[data-studio=true] .ed-shell{grid-template:minmax(0,1fr) auto / minmax(0,1fr)}
+body[data-studio=true] dialog.ed-window{
+ --window-gap:12px;box-sizing:border-box;position:fixed;inset:0;align-self:auto;
+ margin:auto;padding:0 16px 16px;width:min(440px,calc(100vw - 28px));height:fit-content;
+ max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 30px);
+ color:#f4f4f6;background:#1a1c20;border:1px solid #393d43;border-radius:16px;
+ box-shadow:0 18px 70px #0009;overflow:auto;overscroll-behavior:contain;color-scheme:dark;
+}
+.ed-window:not([open]){display:none!important}
+.ed-window::backdrop{background:rgba(7,8,10,.64)}
+.ed-window .ed-window-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:3;min-height:60px;background:#1a1c20;border-bottom:1px solid #34373c;margin:0 0 12px;padding:8px 0}
+.ed-window .ed-window-head h2{margin:0;color:#f4f4f6;font:700 19px/1.2 system-ui}
+body[data-studio=true] .ed-window button.ed-window-close{display:grid;place-items:center;flex:0 0 38px;width:38px;min-height:38px;margin:0;padding:0;border-radius:10px;font:400 25px/1 system-ui}
+.ed-window button,.ed-window select,.ed-window input:not([type=checkbox]):not([type=range]),.ed-window textarea{box-sizing:border-box;background:#292c31;color:#f4f4f6;border:1px solid #44494f;border-radius:9px;min-height:42px}
+.ed-window label,.ed-window summary{color:#e4e6e9}
+.ed-window details{border:1px solid #3c4046;border-radius:9px;background:#212428;padding:8px 10px;margin:8px 0}
+.ed-window :is(input[type=checkbox],input[type=range]){accent-color:#80e7ce}
+.ed-window select{width:100%;font-size:16px;cursor:pointer}
+.ed-option-list{display:grid;gap:6px}
+.ed-window .ed-option{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0;padding:10px 12px;text-align:left}
+.ed-window .ed-option[aria-pressed=true]{color:#a1f2de;border-color:#76cfb7}
+.ed-window .ed-option[aria-pressed=true]::after{content:'✓'}
+.ed-window #rxGradePanel figure,.ed-window #rxStylePreview,.ed-window #rxStyleMovie,.ed-window #rxQuizPreview{display:none!important}
+.ed-window .ed-auto-rail{min-width:0}
+.ed-window .ed-pane>label,.ed-window .ed-pane textarea{display:block;width:100%}
+.ed-window .ed-pane textarea{padding:9px 10px}
