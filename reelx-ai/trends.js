@@ -65,7 +65,6 @@
   else if(st.error)body='<div class="rxFeedEmpty"><p>'+h(st.error)+'</p><button type="button" class="rxFeedMake" onclick="rxTrendLoad()">Повторить</button></div>';
   else if(!items.length)body='<div class="rxFeedEmpty"><p>Сегодня подходящих тем не нашлось.</p></div>';
   else body='<div class="rxFeedScroll" id="rxFeedScroll">'+items.map(slide).join('')+'</div>';
-  const nav=document.querySelector('nav');box.style.bottom=(nav?nav.offsetHeight:0)+'px';
   box.innerHTML=top+body;
   const sc=document.getElementById('rxFeedScroll');
   if(sc){
@@ -83,6 +82,7 @@
  };
  window.rxTrendSet=function(k,v){st[k]=v;if(k==='region')store.set('reelx-trend-region',v);load()};
  window.rxTrendLoad=load;
+ window.rxTrendTop=async function(){st.period='week';const r=await fetch(API+'?region='+st.region+'&period=week');const d=await r.json().catch(()=>({}));if(!r.ok||!Array.isArray(d.items))return [];st.data=d;return d.items};
  window.rxTrendPeek=async function(){const r=await fetch(API+'?region='+st.region+'&period=day');if(!r.ok)return '';const d=await r.json();return d.items&&d.items[0]?d.items[0].title:''};
  window.rxTrendUse=function(i){
   const it=st.data&&st.data.items&&st.data.items[i];if(!it)return;
