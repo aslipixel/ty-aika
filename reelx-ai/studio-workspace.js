@@ -1,5 +1,5 @@
 let edTime=0,edPlayback=0,edAudio=null,edAudioUrl='',edAudioLength=0,edCached=null,edScrubbing=false;
-let edActive=matchMedia('(max-width:720px)').matches?'':'media',edTimer=0,edRevision=0,edGuides=false;
+let edActive='',edTimer=0,edRevision=0,edGuides=false;
 let edPageEvents,edObserver;
 const edPreviousRender=render;
 const edNode=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label)e.textContent=label;return e};
@@ -10,23 +10,24 @@ function edHeader(){
  const header=edNode('header','ed-head'),brand=edNode('div','ed-brand'),menu=edNode('dialog','ed-menu'),back=edBtn('←','ed-go',()=>go('Создать'));
  back.setAttribute('aria-label','Вернуться к монтажу');brand.append(edNode('span','','▶'),document.createTextNode('ReelX Studio'));
  menu.append(edNode('h2','','Меню'),edBtn('Параметры файла','',()=>{menu.close();edShow($('edSettingsDialog'))}),edBtn('Мои проекты','',()=>{menu.close();go('Проекты')}),edBtn('Подключения','',()=>{menu.close();go('Настройки')}),edBtn('Главная','',()=>{menu.close();go('Главная')}),edBtn('Закрыть','',()=>menu.close()));
- const more=edBtn('•••','ed-go',()=>edShow(menu));more.setAttribute('aria-label','Меню');
+ const more=edBtn('•••','ed-go',()=>edShow(menu));more.id='edMenuButton';more.setAttribute('aria-label','Меню');
  const exportBtn=edBtn('Создать','ed-export',edBuildVideo);exportBtn.id='edBuild';
  back.setAttribute('aria-label','На главную');back.onclick=()=>go('Главная');header.append(back,brand,more,menu);if(page==='Создать')header.append(exportBtn);
  document.querySelector('.ed-head')?.remove();document.querySelector('main').prepend(header);
 }
 function edLayout(){
  const v=$('view'),script=$('rxScriptTitle').parentElement,editor=$('rxEditor'),exp=$('rxExportTitle').parentElement,voice=$('rxVoiceSource').closest('details'),media=$('rxMaterialsStep'),format=$('rxFormat'),voicePane=$('rxSpeechText'),frame=$('rxFrameField'),draftField=$('draft');
- const shell=edNode('div','ed-shell'),stage=edNode('section','ed-stage'),meta=edNode('div','ed-meta'),viewport=edNode('div','ed-frame'),scene=edNode('div','ed-scene'),safe=edNode('div','ed-safe'),canvas=edNode('canvas'),foot=edNode('div','ed-preview-tools'),controls=edNode('div','ed-tools'),inspector=edNode('section','ed-inspect'),dialog=edNode('dialog','ed-dialog');
+ const shell=edNode('div','ed-shell'),stage=edNode('section','ed-stage'),meta=edNode('div','ed-meta'),viewport=edNode('div','ed-frame'),scene=edNode('div','ed-scene'),safe=edNode('div','ed-safe'),canvas=edNode('canvas'),foot=edNode('div','ed-preview-tools'),inspector=edNode('section','ed-inspect'),dialog=edNode('dialog','ed-dialog');
  meta.append(edNode('strong','','Просмотр'),edNode('span','ed-tag','9:16'));meta.lastChild.id='edRatio';
  canvas.id='edCanvas';canvas.setAttribute('aria-label','Предпросмотр кадра и титров');safe.id='edSafe';safe.hidden=!edGuides;safe.append(edNode('span','','Зона для титров'));
  scene.append(canvas,safe);viewport.append(scene);
  const msg=edNode('small','','');msg.id='edPreviewStatus';const guides=edBtn('Зона титров','',()=>{edGuides=!edGuides;safe.hidden=!edGuides;guides.setAttribute('aria-pressed',String(edGuides))});guides.setAttribute('aria-pressed',String(edGuides));const reroll=edBtn('Другой фон','',()=>{const parts=edFilmParts(edFilmAssets(),edDuration());edChooseBackground(edFilmSelected||parts.find(p=>edTime<p.start+p.span)?.asset,edAutoActive)});reroll.id='edNewBg';const stockStatus=edNode('small');stockStatus.id='edStockStatus';stockStatus.setAttribute('role','status');foot.append(msg,reroll,guides);stage.append(meta,viewport,foot);foot.append(stockStatus);
- const items=[['text','Текст','T'],['media','Медиа','▧'],['voice','Звук','♫'],['style','Автомонтаж','✦']];
- const panels={};for(const [id,title,icon] of items){
-  const pane=edNode('div','ed-pane');pane.id='ed-'+id;const head=edNode('div','ed-pane-head'),close=edBtn('Закрыть','ed-close',()=>{activate('');$('edTab-'+id).focus()});
+ const items=[['text','Текст'],['media','Медиа'],['voice','Звук'],['style','Автомонтаж']];
+ const menu=document.querySelector('.ed-menu'),settingsAction=menu.querySelector('button');
+ const panels={};for(const [id,title] of items){
+  const pane=edNode('div','ed-pane');pane.id='ed-'+id;const head=edNode('div','ed-pane-head'),close=edBtn('Закрыть','ed-close',()=>{activate('');$('edMenuButton').focus()});
   head.append(edNode('h2','',title),close);pane.append(head);inspector.append(pane);panels[id]=pane;
-  const tab=edBtn('','',()=>activate(edActive===id&&matchMedia('(max-width:720px)').matches?'':id));tab.id='edTab-'+id;tab.append(edNode('b','',icon),document.createTextNode(title));tab.firstElementChild.setAttribute('aria-hidden','true');tab.setAttribute('aria-controls',pane.id);controls.append(tab);
+  const tab=edBtn(title,'',()=>{if(menu.open)menu.close();activate(id)});tab.id='edTab-'+id;tab.setAttribute('aria-controls',pane.id);menu.insertBefore(tab,settingsAction);
  }
  function activate(id){if(id)edActive=id;else edActive='';for(const [k] of items){panels[k].hidden=k!==id;$('edTab-'+k)?.setAttribute('aria-expanded',String(k===id))}inspector.hidden=!id;inspector.scrollTop=0;edSchedule()}
  const move=(host,...nodes)=>host.append(...nodes.filter(Boolean));
@@ -69,7 +70,7 @@ function edLayout(){
  const settings=edNode('dialog','ed-dialog');settings.id='edSettingsDialog';settings.append(edNode('h2','','Параметры файла'),$('rxAspect').parentElement,$('rxQuality').parentElement,format.parentElement,edBtn('Готово','',()=>settings.close()));dialog.id='edExportDialog';$('rxCreate').hidden=true;dialog.append(dlgTitle,$('rxCreate'),$('rxStop'),$('rxProgress'),$('rxStatus'),$('rxCanvas'),$('rxOutput'),$('rxDownload'),edDetails('Проверка производительности',$('rxBenchmark'),$('rxBenchmarkResult')));
  dialog.addEventListener('cancel',e=>{if(rxBusy||$('edBuild').disabled)e.preventDefault()});
  const stash=edNode('div');stash.hidden=true;move(stash,script,editor,exp);
- v.replaceChildren(shell,dialog,settings,stash);shell.append(stage,controls,inspector);
+ v.replaceChildren(shell,dialog,settings,stash);shell.append(stage,inspector);
  $('rxCreate').textContent='Создать файл';$('rxDownload').classList.add('ed-dl');
  $('rxCreate').addEventListener('click',()=>{if($('rxMode').value==='standard'&&!rxAssets.some(a=>a.selected&&rxAllowedKind(a.kind,$('background').value))&&rxStyle.bg==='none')activate('media');const s=$('rxVoiceSource').value;if(s==='upload'&&!$('rxVoice').files.length||rxIsTts(s)&&!rxSpeech)activate('voice')});
  // Existing editor functions still use their original elements and IDs.
@@ -115,8 +116,6 @@ function edClockUpdate(){
  const slider=$('edScrub');if(!slider)return;
  const length=edDuration();slider.max=String(length);slider.value=String(Math.min(edTime,length));
  $('edClock').textContent=edClock(edTime)+' / '+edClock(length);
- $('edVoiceTrack').classList.toggle('ed-empty',!edAudio);
- $('edTextTrack').classList.toggle('ed-empty',!$('draft').value.trim());
  edFilmUpdate(length);
 }
 function edTimeline(){
@@ -125,8 +124,8 @@ function edTimeline(){
  const clock=edNode('output','ed-clock','00:00 / 00:30');clock.id='edClock';const scrub=edNode('input','ed-scrub');scrub.type='range';scrub.min='0';scrub.max='30';scrub.step='.05';scrub.value='0';scrub.id='edScrub';scrub.setAttribute('aria-label','Позиция на монтажной шкале');
  scrub.addEventListener('input',()=>{edPause();edTime=Number(scrub.value);if(edAudio&&Number.isFinite(edAudio.duration))edAudio.currentTime=Math.min(edTime,edAudio.duration);edClockUpdate();edSchedule()});
  top.append(play,clock,scrub);
- const tracks=edNode('div','ed-tracks'),clip=edNode('div','ed-clip','Видео'),text=edNode('div','ed-clip ed-cc','Титры'),voice=edNode('div','ed-clip ed-vox','Голос');
- text.id='edTextTrack';voice.id='edVoiceTrack';tracks.append(clip,text,voice);tl.append(top,tracks);edFilmAttach(tracks,clip);return tl;
+ const tracks=edNode('div','ed-tracks'),clip=edNode('div','ed-clip','Видео');
+ tracks.append(clip);tl.append(top,tracks);edFilmAttach(tracks,clip);return tl;
 }
 function edPause(){
  reelStopMonitor();if(edPlayback)cancelAnimationFrame(edPlayback);edPlayback=0;edAudio?.pause();
@@ -341,7 +340,7 @@ function edThemePanel(host){
  }
  family.value=selected.family||'classic';
  family.onchange=showFamily;showFamily();refresh();
- host.prepend(family,rail,note,library,status);
+ host.querySelector('.ed-pane-head').after(family,rail,note,library,status);
 }
 
 let edStockRevision=0,edStockPending=false;
@@ -647,7 +646,6 @@ function edFilmAttach(tracks,clip){
  const row=edNode('div','ed-video-row'),scroll=edNode('div','ed-clip-scroll'),strip=edNode('div','ed-filmstrip'),tools=edNode('div','ed-clip-tools'),x=edNode('i','ed-playhead');
  scroll.id='edClipScroll';strip.id='edFilmstrip';strip.setAttribute('aria-label','Видеодорожка');row.id='edFilmRow';tools.id='edClipTools';tools.hidden=true;
  const file=edNode('input');file.type='file';file.accept='image/*,video/*';file.multiple=true;file.hidden=true;
- const add=edBtn('+','ed-film-add',()=>{if(!rxBusy)file.click()});add.setAttribute('aria-label','Добавить фото или видео');
  file.onchange=()=>{
   if(rxBusy||!file.files.length)return;edStockRevision++;edStockPending=false;$('edBuild').disabled=false;$('edStockStatus').textContent='';
   if($('rxMode').value==='quiz'){$('preset').value=presets.at(-1);$('preset').dispatchEvent(new Event('change'))}
@@ -680,17 +678,18 @@ function edFilmAttach(tracks,clip){
   edFilmSelected=copy;rxList();rxMediaPreview();edFilmUpdate(edDuration());edSchedule();
  });split.id='edClipSplit';split.title='Разделить клип у курсора';
  tools.append(left,right,split,framing,replace,hide,finish);
- x.hidden=true;x.setAttribute('aria-hidden','true');strip.append(x);scroll.append(strip);row.append(scroll,add,file);clip.replaceWith(row);tracks.after(tools);
+ x.hidden=true;x.setAttribute('aria-hidden','true');strip.append(x);scroll.append(strip);row.append(scroll,file);clip.replaceWith(row);tracks.after(tools);
  return row;
 }
 function edFilmUpdate(length){
  const strip=$('edFilmstrip');if(!strip)return;
  const items=edFilmAssets(),parts=edFilmParts(items,length),signature=items.map(a=>edFilmId(a)+':'+a.src+':'+a.name).join('|');
+ strip.closest('.ed-tracks').hidden=!items.length;
  if(edFilmSelected&&!items.includes(edFilmSelected))edFilmSelected=null;
  const x=strip.querySelector('.ed-playhead');
  if(strip.dataset.signature!==signature){
   strip.dataset.signature=signature;strip.replaceChildren(x);
-  if(!items.length)strip.append(edNode('span','ed-no-clips','＋ Добавьте свой первый клип'));
+
   parts.forEach(({asset},i)=>{
    const b=edBtn('','',()=>{
     if(rxBusy)return;

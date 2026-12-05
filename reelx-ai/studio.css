@@ -149,9 +149,15 @@ body[data-studio=true] nav,body[data-studio=true] main>h1{display:none!important
 #edStockStatus:not(:empty){flex:1 0 100%;max-width:100%;color:#e8cdb7}
 #edStockStatus:empty{display:none}
 @media(max-width:720px){
- .ed-shell:has(#edTab-style[aria-expanded=true]){grid-template-rows:minmax(0,1fr) auto minmax(0,min(26dvh,220px)) auto}
- .ed-shell:has(#edTab-style[aria-expanded=true]) .ed-inspect{grid-area:3/1;height:100%;max-height:100%;align-self:stretch}
- .ed-shell:has(#edTab-style[aria-expanded=true]) .ed-tools{grid-area:4/1}
- #ed-style .ed-auto-rail{display:flex;overflow:auto}
+    #ed-style .ed-auto-rail{display:flex;overflow:auto}
  #ed-style .ed-auto-rail button{flex:1 0 22%;font-size:11px}
+}
+
+.ed-inspect{margin-top:0}
+.ed-close{display:block}
+.ed-shell:has(.ed-inspect[hidden]){grid-template-columns:minmax(0,1fr)}
+@media(max-width:720px){
+ .ed-shell{grid-template: minmax(0,1fr) auto / minmax(0,1fr)}
+ .ed-shell:has(.ed-inspect:not([hidden])){grid-template-rows:minmax(0,1fr) auto minmax(0,min(30dvh,250px))}
+ .ed-shell .ed-inspect{grid-area:3/1;height:100%;max-height:100%}
 }
