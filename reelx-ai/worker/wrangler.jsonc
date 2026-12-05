@@ -18,7 +18,7 @@
     "crons": ["0 3 * * *", "10 3 * * *", "20 3 * * *", "30 3 * * *"]
   },
   "kv_namespaces": [
-    { "binding": "TRENDS", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+    { "binding": "TRENDS", "id": "a5e7fdb3cb5942acb60295dec34c3490" }
   ],
   "observability": {
     "enabled": false
