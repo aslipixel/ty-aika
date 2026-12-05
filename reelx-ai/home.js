@@ -46,6 +46,18 @@
    '<button type="button" class="primary rxHomeCreate" onclick="rxHomeUse()">Создать ролик'+svg('<path d="M5 12h14M13 6l6 6-6 6"/>')+'</button>'+
   '</section>';
  };
+ let queue=[],queueKey='';
+ const clean=t=>typeof rxCleanNarration==='function'?rxCleanNarration(String(t||'')):String(t||'').trim();
+ // The service answers with plain text; read a JSON array if present, otherwise numbered blocks.
+ function parseIdeas(data){
+  if(Array.isArray(data?.ideas))return data.ideas.map(e=>typeof e==='string'?{title:e,text:''}:{title:String(e.title||'').trim(),text:clean(e.text)}).filter(e=>e.title);
+  const raw=String(data?.text||'');let list=[];
+  const m=raw.match(/\[[\s\S]*\]/);if(m){try{list=JSON.parse(m[0])}catch(e){list=[]}}
+  if(Array.isArray(list)&&list.length)return list.map(e=>({title:String(e.title||e.name||'').replace(/^["«»*\s]+|["«»*\s]+$/g,'').trim(),text:clean(e.text||e.script||'')})).filter(e=>e.title);
+  return raw.split(/\n(?=\s*(?:\d+[.)]|#{1,3}|\*\*)\s*)/).map(b=>{const lines=b.trim().split('\n').filter(Boolean);if(!lines.length)return null;
+   const title=lines[0].replace(/^\s*(?:\d+[.)]|#{1,3})\s*/,'').replace(/^(?:Название|Идея)\s*[:—-]\s*/i,'').replace(/[*"«»]/g,'').trim();
+   const text=clean(lines.slice(1).join('\n').replace(/^(?:Текст|Сценарий)\s*[:—-]\s*/gim,''));return title?{title,text}:null}).filter(Boolean);
+ }
  window.rxHomeReady=function(){};
  const status=t=>{const el=document.getElementById('rxIdeaStatus');if(el)el.textContent=t};
  const keep=()=>{const k=document.getElementById('rxHomeTopic');if(k)createState.prompt=k.value.trim();const t=document.getElementById('rxHomeText');if(t)text=t.value};
@@ -69,11 +81,15 @@
   busy=true;const btn=document.getElementById('rxIdeaBtn');if(btn)btn.disabled=true;status('Придумываем идею…');
   try{
    const brief=typeof rxDurationBrief==='function'?rxDurationBrief(duration):'Ролик '+duration+' секунд.';
-   const instruction='Придумай одну новую идею для короткого вертикального ролика по ключевым словам '+JSON.stringify(kw)+'. '+brief+' Дай короткое цепляющее название и полный готовый текст для титров, а не только описание.'+(seen.length?' Не повторяй эти идеи: '+seen.slice(-8).join('; ')+'.':'')+' Верни идеи в формате ответа API с title и text.';
-   const data=await rxApi({provider:localStorage.getItem('reelx-provider')||cfg.provider||'deepseek',preset:presets.at(-1),duration,background:'Видео',difficulty:'',action:'ideas',topic:instruction});
-   const list=(Array.isArray(data.ideas)?data.ideas:[]).map(e=>typeof e==='string'?{title:e,text:''}:{title:String(e.title||'').trim(),text:typeof rxCleanNarration==='function'?rxCleanNarration(e.text||''):String(e.text||'')}).filter(e=>e.title);
-   if(!list.length)throw Error('Сервис не вернул идею. Нажмите ещё раз.');
-   idea=list.find(e=>!seen.includes(e.title))||list[0];seen.push(idea.title);text=idea.text;
+   const key=kw+'|'+duration;if(queueKey!==key){queue=[];queueKey=key}
+   let list=queue.filter(e=>!seen.includes(e.title));
+   if(!list.length){
+    const instruction='Ключевые слова: '+JSON.stringify(kw)+'. '+brief+' Предложи 5 разных идей для коротких вертикальных роликов. Для каждой идеи: короткое цепляющее название и полный готовый текст для титров — только произносимые фразы, без описания кадров, без таймкодов и без нумерации.'+(seen.length?' Не повторяй эти идеи: '+seen.slice(-10).join('; ')+'.':'')+' Ответ дай строго JSON-массивом без пояснений: [{"title":"...","text":"..."}]';
+    const data=await rxApi({provider:localStorage.getItem('reelx-provider')||cfg.provider||'deepseek',preset:presets.at(-1),duration,background:'Видео',difficulty:'',action:'ideas',topic:instruction});
+    queue=parseIdeas(data);list=queue.filter(e=>!seen.includes(e.title));if(!list.length)list=queue;
+   }
+   if(!list.length)throw Error('Не удалось разобрать ответ. Нажмите ещё раз.');
+   idea=list[0];seen.push(idea.title);text=idea.text;
    render();
   }catch(e){status('Ошибка: '+e.message)}
   finally{busy=false;const b=document.getElementById('rxIdeaBtn');if(b)b.disabled=false}
