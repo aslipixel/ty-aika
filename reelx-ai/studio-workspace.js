@@ -14,10 +14,11 @@ function edChooseOption(select){
  if(select.disabled||select.multiple||select.size>1)return;
  const title=select.getAttribute('aria-label')||select.labels?.[0]?.firstChild?.textContent?.trim()||'Выбор';
  const picker=edNode('dialog','ed-window ed-option-window');picker.setAttribute('aria-label',title);
- const head=edWindowHead(title,()=>picker.close()),list=edNode('div','ed-option-list');
+ const head=edWindowHead(title,()=>picker.close()),list=edNode('div','ed-option-list'),opened=performance.now();
  for(const option of select.options){
   if(option.hidden)continue;
   const row=edBtn(option.label,'ed-option',()=>{
+   if(performance.now()-opened<350)return; // ignore the tail of the tap that opened the list
    if(!option.selected){select.selectedIndex=option.index;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}))}
    picker.close();
   });
@@ -30,7 +31,10 @@ function edInstallPickers(root){
  const options={capture:true,signal:edPageEvents.signal};
  const choose=e=>{const el=e.target;if(!(el instanceof HTMLSelectElement)||el.multiple||el.size>1)return;
   if(e.type==='keydown'&&!['Enter',' ','ArrowDown','ArrowUp'].includes(e.key))return;
-  e.preventDefault();e.stopPropagation();if(!document.querySelector('.ed-option-window[open]'))edChooseOption(el);
+  e.preventDefault();e.stopPropagation();
+  // Touching a list only blocks the native picker; it opens on a real tap (click), never at the start of a scroll.
+  if(e.type==='pointerdown')return;
+  if(!document.querySelector('.ed-option-window[open]'))edChooseOption(el);
  };
  root.addEventListener('pointerdown',choose,options);root.addEventListener('click',choose,options);root.addEventListener('keydown',choose,options);
 }
