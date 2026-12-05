@@ -262,3 +262,10 @@ body[data-studio=true] main,body[data-studio=true] #view,body[data-studio=true] 
 button,summary,select,a,label,input[type=checkbox],input[type=radio]{touch-action:manipulation}
 .rxGone{display:none!important}
 .ed-window .rxGalleryAdd{width:100%;min-height:50px;margin:0 0 12px;border-radius:14px;font-size:16px}
+/* Voice recorder */
+.rxRec{display:grid;gap:8px;margin:0 0 12px;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#191E46}
+.rxRec h3{margin:0;font-size:16px}
+.rxRecNote{margin:0;font-size:13px;line-height:1.4;color:#A9B1D6}
+.rxRecRow{display:flex;gap:8px;flex-wrap:wrap}
+.ed-window .rxRecRow button{flex:1;margin:0;min-height:46px;border-radius:13px;font-weight:700}
+.ed-window .rxRecRow button.rxRecOn{background:#FF375F;color:#fff}
