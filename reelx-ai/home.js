@@ -1,4 +1,4 @@
-// ReelX home screen and bottom menu (Acid Creator design).
+// ReelX home screen: keywords, duration and one AI idea at a time; plus the bottom menu.
 (function(){
  const svg=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
  const ICONS={
@@ -15,52 +15,51 @@
    return '<button type="button" onclick="go(\''+p+'\')" class="'+(plus?'rxNavPlus ':'')+(p===page?'active':'')+'"'+(plus?' aria-label="Создать ролик"':'')+(p===page?' aria-current="page"':'')+'>'+ICONS[p]+(plus?'':(LABEL[p]||p))+'</button>';
   }).join('');
  };
- // Templates row: [preset index, duration in seconds, title]
- const TPLS=[[2,30,'10 фактов за 30 сек'],[4,30,'Угадай за 3 секунды'],[5,60,'Миф или правда'],[3,60,'ТОП-5 за минуту'],[6,30,'А вы знали?'],[7,60,'История за минуту']];
- const CHIPS=[[1,'5 фактов'],[4,'Викторина'],[7,'История'],[5,'Миф или правда'],[3,'ТОП-5']];
  const DURS=[10,30,60];
  const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const fmtDur=d=>d>=60?(d/60)+':00':'0:'+String(d).padStart(2,'0');
- let trendTopic='';
- let topItems=null;
- const TOP_META=it=>[it.template,it.metric].filter(Boolean).join(' · ');
- function topRows(){
-  if(topItems===null)return '<p class="rxTopEmpty">Загружаем тренды недели…</p>';
-  if(!topItems.length)return '<p class="rxTopEmpty">Тренды ещё не собраны. Загляните после 06:00.</p>';
-  return topItems.slice(0,3).map((it,i)=>'<button type="button" class="rxTopRow c'+i+'" onclick="rxTrendUse('+i+')"><span>'+(i+1)+'</span><div><b>'+h(it.title)+'</b><small>'+h(TOP_META(it))+'</small></div>'+svg('<path d="M9 6l6 6-6 6"/>')+'</button>').join('');
+ let idea=null,busy=false;const seen=[];
+ function ideaBox(){
+  if(!idea)return '';
+  return '<div class="rxIdeaBox" id="rxIdeaBox"><b>'+h(idea.title)+'</b><p>'+h(idea.text)+'</p><div class="rxIdeaActions"><button type="button" class="rxIdeaCopy" onclick="rxHomeCopy()">Скопировать</button><button type="button" class="primary rxGo" onclick="rxHomeUse()">Создать ролик'+svg('<path d="M5 12h14M13 6l6 6-6 6"/>')+'</button></div></div>';
  }
  window.rxHome=function(){
   const today=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
-  const chips='<button type="button" aria-pressed="true" onclick="rxHomeDur(this)" aria-label="Длительность, нажмите чтобы сменить">'+duration+' сек</button>'+CHIPS.map(([i,l])=>'<button type="button" aria-pressed="'+(preset===presets[i])+'" onclick="rxHomeFormat('+i+')">'+h(l)+'</button>').join('');
+  if(!DURS.includes(duration))duration=30;
   return '<section class="rxHome">'+
    '<header class="rxHomeTop"><div class="rxLogo"><i>'+svg('<path d="M7 5l12 7-12 7z"/>')+'</i>ReelX</div><button type="button" class="rxBell" aria-label="Тренды дня" onclick="go(\'Тренды\')">'+svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>')+'</button></header>'+
-   '<div><h1 class="rxHeadline">Новый ролик</h1><p class="rxHomeSub">Опишите идею — остальное ReelX сделает сам.</p></div>'+
-   '<div class="rxCard"><label for="rxHomeTopic">Тема ролика</label><input id="rxHomeTopic" autocomplete="off" value="'+h(createState.prompt)+'" placeholder="'+h(trendTopic||'Почему Луна всегда одной стороной к нам?')+'" onkeydown="if(event.key===\'Enter\')rxHomeGo()"><div class="rxCardRow"><small>'+svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>')+'ИИ подберёт кадры и голос</small><button type="button" class="primary rxGo" onclick="rxHomeGo()">Создать'+svg('<path d="M5 12h14M13 6l6 6-6 6"/>')+'</button></div></div>'+
-   '<div class="rxChips" role="group" aria-label="Параметры ролика">'+chips+'</div>'+
-   '<section class="rxSec"><div class="rxSecHead"><h2>Тренды недели</h2><button type="button" onclick="go(\'Тренды\')">Все</button></div><div class="rxTopList" id="rxTopList">'+topRows()+'</div></section>'+
-   '<section class="rxSec"><div class="rxSecHead"><h2>Шаблоны</h2><button type="button" onclick="rxHomeAll(this)" aria-expanded="false">Все</button></div>'+
-   '<div class="rxTpls">'+TPLS.map(([i,d,t],k)=>'<button type="button" class="rxTpl c'+(k%3)+'" onclick="rxHomeTpl('+k+')"><span>'+fmtDur(d)+'</span><b>'+h(t)+'</b></button>').join('')+'</div>'+
-   '<div class="rxAllFormats" id="rxAllFormats" hidden>'+tiles([0,1,2,3,4,5,6,7,8,9,10,11,12])+'</div></section>'+
+   '<div><h1 class="rxHeadline">Новый ролик</h1><p class="rxHomeSub">Напишите ключевые слова — ReelX предложит идею.</p></div>'+
+   '<div class="rxCard"><label for="rxHomeTopic">Ключевые слова</label><input id="rxHomeTopic" autocomplete="off" value="'+h(createState.prompt)+'" placeholder="Например: космос, Луна, факты" onkeydown="if(event.key===\'Enter\')rxHomeIdea()">'+
+   '<span class="rxDurLabel" id="rxDurLabel">Длительность ролика</span><div class="rxDur" role="group" aria-labelledby="rxDurLabel">'+DURS.map(d=>'<button type="button" aria-pressed="'+(d===duration)+'" onclick="rxHomeDur('+d+')">'+d+' сек</button>').join('')+'</div>'+
+   '<button type="button" class="primary rxIdeaBtn" id="rxIdeaBtn" onclick="rxHomeIdea()">'+svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>')+(idea?'Другая идея':'Идея')+'</button><small id="rxIdeaStatus" role="status"></small></div>'+
+   ideaBox()+
    '<button type="button" class="rxDaily" onclick="rxHomeDaily()"><i>'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')+'</i><div><b>Серия дня</b><small>Этот день в истории · '+h(today)+'</small></div><em>'+svg('<path d="M7 5l12 7-12 7z"/>')+'</em></button>'+
   '</section>';
  };
- window.rxHomeReady=function(){
-  if(typeof rxTrendTop!=='function'){addEventListener('load',()=>{if(typeof rxTrendTop==='function')rxHomeReady()},{once:true});return}
-  if(topItems===null)rxTrendTop().then(items=>{topItems=items;const box=document.getElementById('rxTopList');if(box)box.innerHTML=topRows();if(!trendTopic&&items[0]){trendTopic=items[0].title;const el=document.getElementById('rxHomeTopic');if(el&&!el.value)el.placeholder=trendTopic}}).catch(()=>{topItems=[];const box=document.getElementById('rxTopList');if(box)box.innerHTML=topRows()});
+ window.rxHomeReady=function(){};
+ const status=t=>{const el=document.getElementById('rxIdeaStatus');if(el)el.textContent=t};
+ window.rxHomeDur=function(d){duration=d;document.querySelectorAll('.rxDur button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===d+' сек')))};
+ window.rxHomeIdea=async function(){
+  if(busy)return;
+  const input=document.getElementById('rxHomeTopic'),kw=(input?.value||'').trim();
+  if(!kw){status('Напишите ключевые слова.');input?.focus();return}
+  createState.prompt=kw;busy=true;const btn=document.getElementById('rxIdeaBtn');if(btn)btn.disabled=true;status('Придумываем идею…');
+  try{
+   const brief=typeof rxDurationBrief==='function'?rxDurationBrief(duration):'Ролик '+duration+' секунд.';
+   const instruction='Придумай одну новую идею для короткого вертикального ролика по ключевым словам '+JSON.stringify(kw)+'. '+brief+' Дай короткое цепляющее название и полный готовый текст для титров, а не только описание.'+(seen.length?' Не повторяй эти идеи: '+seen.slice(-8).join('; ')+'.':'')+' Верни идеи в формате ответа API с title и text.';
+   const data=await rxApi({provider:localStorage.getItem('reelx-provider')||cfg.provider||'deepseek',preset:presets.at(-1),duration,background:'Видео',difficulty:'',action:'ideas',topic:instruction});
+   const list=(Array.isArray(data.ideas)?data.ideas:[]).map(e=>typeof e==='string'?{title:e,text:''}:{title:String(e.title||'').trim(),text:typeof rxCleanNarration==='function'?rxCleanNarration(e.text||''):String(e.text||'')}).filter(e=>e.title);
+   if(!list.length)throw Error('Сервис не вернул идею. Нажмите ещё раз.');
+   idea=list.find(e=>!seen.includes(e.title))||list[0];seen.push(idea.title);
+   render();
+  }catch(e){status('Ошибка: '+e.message)}
+  finally{busy=false;const b=document.getElementById('rxIdeaBtn');if(b)b.disabled=false}
  };
- window.rxHomeGo=function(){
-  const el=document.getElementById('rxHomeTopic');
-  const v=(el&&el.value.trim())||trendTopic;
-  if(v)createState.prompt=v;
-  if(preset===presets[0])preset=presets.at(-1);
-  go('Создать');
+ window.rxHomeCopy=async function(){
+  if(!idea)return;const text=idea.title+'\n\n'+idea.text;
+  try{await navigator.clipboard.writeText(text);status('Идея скопирована.')}
+  catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();try{document.execCommand('copy');status('Идея скопирована.')}catch(_){status('Не удалось скопировать.')}t.remove()}
  };
- window.rxHomeDur=function(b){duration=DURS[(DURS.indexOf(duration)+1)%DURS.length]||30;b.textContent=duration+' сек'};
- window.rxHomeFormat=function(i){
-  preset=presets[i];
-  document.querySelectorAll('.rxChips button').forEach((b,k)=>{if(k)b.setAttribute('aria-pressed',String(CHIPS[k-1][0]===i))});
- };
- window.rxHomeTpl=function(k){const [i,d]=TPLS[k];preset=presets[i];duration=d;rxHomeGo()};
+ window.rxHomeUse=function(){if(!idea)return;createState.prompt=idea.title;draft=idea.text;if(preset===presets[0])preset=presets.at(-1);go('Создать')};
+ window.rxHomeGo=window.rxHomeUse;
  window.rxHomeDaily=function(){preset=presets[8];duration=30;go('Создать')};
- window.rxHomeAll=function(b){const box=document.getElementById('rxAllFormats');const open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Скрыть':'Все'};
 })();

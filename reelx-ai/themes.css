@@ -168,3 +168,19 @@ nav button.rxNavPlus svg{stroke:var(--on)}
 .rxFeedMake,html .rxFeedMake,.rxFeedBadge{background:var(--grad);color:var(--on)}
 .rxFeedSpin{border-top-color:var(--acc2)}
 button,summary,select,a,label{touch-action:manipulation}
+.rxGone{display:none!important}
+/* Home idea generator */
+.rxDurLabel{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.rxDur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:14px;background:rgba(10,13,36,.55);border:1px solid var(--border)}
+.rxDur button,html .rxDur button{margin:0;min-height:42px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-size:15px;font-weight:700}
+.rxDur button[aria-pressed=true],html .rxDur button[aria-pressed=true]{background:var(--grad);color:var(--on)}
+.rxIdeaBtn,html .rxIdeaBtn{width:100%;margin:0;min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;border-radius:14px}
+.rxIdeaBtn svg{width:20px;height:20px;fill:currentColor;stroke:none}
+.rxIdeaBtn:disabled{opacity:.6}
+#rxIdeaStatus:empty{display:none}
+.rxIdeaBox{display:grid;gap:10px;padding:16px;border-radius:22px;background:var(--surf);border:1px solid var(--border);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.rxIdeaBox b{font-size:18px;line-height:1.25}
+.rxIdeaBox p{margin:0;white-space:pre-line;line-height:1.5;color:var(--text);font-size:15px}
+.rxIdeaActions{display:flex;gap:10px}
+.rxIdeaCopy,html .rxIdeaCopy{flex:1;margin:0;min-height:46px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--text);font-weight:700}
+.rxIdeaActions .rxGo,html .rxIdeaActions .rxGo{flex:1.4;justify-content:center;height:46px}

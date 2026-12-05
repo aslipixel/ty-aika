@@ -34,7 +34,7 @@
  }
  function slide(it,i){
   const k=key(it);
-  const media=it.video&&it.video.url?'<video src="'+h(it.video.url)+'" muted loop playsinline preload="metadata" aria-hidden="true"></video>':'';
+  const media='';
   return '<article class="rxFeedSlide" data-i="'+i+'" aria-label="Тренд '+(i+1)+' из '+(st.data.items.length)+'">'+media+'<div class="rxFeedShade"></div>'+
    '<div class="rxFeedSide">'+
     '<button type="button" aria-pressed="'+liked.has(k)+'" onclick="rxTrendLike('+i+')">'+ico.heart+'<span>Нравится</span></button>'+
@@ -48,7 +48,7 @@
     '<p class="rxFeedMeta"><span class="rxFeedBadge">Шаблон</span>'+h(it.template)+' · 30 сек</p>'+
     (it.metric?'<p class="rxFeedStat">'+h(it.metric)+'</p>':'')+
     '<div class="rxFeedActions"><button type="button" class="rxFeedMake" onclick="rxTrendUse('+i+')">'+ico.wand+'Сделать такой же</button></div>'+
-    '<p class="rxFeedHint">'+(i<st.data.items.length-1?'Свайп вверх — следующий шаблон':h(st.data.regionName)+' · обновлено '+h(when(st.data.generatedAt))+'<br>Источники: Google Trends, Википедия. Видео: Pixabay.')+'</p>'+
+    '<p class="rxFeedHint">'+(i<st.data.items.length-1?'Свайп вверх — следующий шаблон':h(st.data.regionName)+' · обновлено '+h(when(st.data.generatedAt))+'<br>Источники: Google Trends, Википедия.')+'</p>'+
    '</div></article>';
  }
  function bars(n){let s='';for(let i=0;i<n;i++)s+='<i class="'+(i<=st.index?'on':'')+'"></i>';return '<div class="rxFeedBars">'+s+'</div>'}
@@ -91,7 +91,6 @@
   draft=it.script;
   createState.prompt=it.title;
   go('Создать');
-  if(it.video&&it.video.url&&typeof rxAdd==='function'&&!rxAssets.some(x=>x.src===it.video.url)){try{rxAdd(it.video.url,'video','Pixabay · '+(it.video.author||''),'search')}catch(e){}}
   const status=document.getElementById('status');if(status)status.textContent='Сценарий из тренда «'+(it.trend||it.title)+'» готов. Проверьте текст и переходите к оформлению.';
  };
  window.rxTrendsPage=function(){setTimeout(()=>{if(st.data&&st.data.region===st.region&&st.data.period===st.period)draw();else load()},0);return '<section id="rxTrends" class="rxFeed" aria-live="polite"></section>'};
