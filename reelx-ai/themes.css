@@ -35,3 +35,33 @@ html[data-theme] .rxGradeAdjust output,html[data-theme] .rxSync output,html[data
 html[data-theme] input[type=range],html[data-theme] .rxGradeAdjust input[type=range],html[data-theme] .rxSync input[type=range]{accent-color:var(--acc)}
 html[data-theme] #rxResetLook{border-color:var(--border);background:transparent}
 html[data-theme] nav button:focus-visible,html[data-theme] summary:focus-visible{outline-color:var(--acc)}
+
+/* Trends screen */
+.rxVisuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rxTrendTeaser{display:grid;gap:2px;width:100%;text-align:left;margin:14px 0 0;padding:14px 16px}
+.rxTrendTeaser span{font-size:13px;opacity:.8}
+.rxTrendBar{display:flex;gap:8px;align-items:center;margin-top:6px}
+.rxSeg{display:flex;gap:4px;padding:4px;border:1px solid #485380;border-radius:14px;flex:1}
+.rxSeg button{flex:1;border:0;background:transparent;padding:10px;border-radius:10px;font-weight:600}
+.rxSeg button[aria-pressed=true]{background:linear-gradient(110deg,#00baff,#5944f5,#df24ce);color:#fff}
+.rxTrendRegion{flex:0 0 150px}.rxTrendRegion select{margin:0}
+.rxTrendTitle{font-size:26px;margin:18px 0 2px}
+.rxTrendNote{font-size:13px;opacity:.75;margin:4px 0 10px}
+.rxTrendList{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rxTrendCard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start;padding:10px;border:1px solid #354367;background:#141b33;border-radius:18px;position:relative}
+.rxTrendCard video,.rxTrendNoVideo{width:84px;height:140px;object-fit:cover;border-radius:12px;background:#0b0e1e;display:block}
+.rxTrendInfo{display:grid;gap:4px;min-width:0;padding-right:4px}
+.rxTrendInfo b{font-size:16px;line-height:1.25}
+.rxTrendRank{font-size:28px;font-weight:800;line-height:1}
+.rxTrendHook{font-size:14px;line-height:1.35}
+.rxTrendTpl{font-size:13px}.rxTrendTpl em{font-style:normal;font-weight:700}
+.rxTrendCard>button{grid-column:2;margin:2px 0 0;width:auto}
+.rxSkeleton{height:160px;animation:rxPulse 1.2s ease-in-out infinite alternate}
+@keyframes rxPulse{from{opacity:.45}to{opacity:.9}}
+nav button{min-width:0}
+html[data-theme] .rxSeg{border-color:var(--border)}
+html[data-theme] .rxSeg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+html[data-theme] .rxTrendCard{background:var(--surf);border-color:var(--border);border-radius:var(--rl)}
+html[data-theme] .rxTrendCard video,html[data-theme] .rxTrendNoVideo{background:var(--field)}
+html[data-theme] .rxTrendRank,html[data-theme] .rxTrendTpl em{color:var(--acc2)}
+html[data-theme] .rxTrendTeaser{background:var(--surf);border:1px solid var(--acc)}

@@ -1,9 +1,9 @@
 const scope = self.registration.scope;
 const cachePrefix = 'reelx-shell:' + scope + ':';
-const cacheName = cachePrefix + 'v31';
+const cacheName = cachePrefix + 'v32';
 const shell = [
   'index.html',
-  'manifest.json', 'icon.svg', 'editor.js', 'themes.css', 'themes.js'
+  'manifest.json', 'icon.svg', 'editor.js', 'themes.css', 'themes.js', 'trends.js'
 ].map(file => new URL(file, scope).href);
 const entry = new URL('index.html', scope).href;
 
