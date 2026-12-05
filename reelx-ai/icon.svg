@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g"><stop stop-color="#00d9ff"/><stop offset="1" stop-color="#d72bff"/></linearGradient></defs><rect width="512" height="512" rx="110" fill="#10152e"/><path d="M170 100 Q140 85 140 125 V387 Q140 427 170 412 L405 280 Q440 256 405 232Z" fill="url(#g)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <defs>
+  <radialGradient id="glowA" cx="18%" cy="10%" r="70%"><stop offset="0" stop-color="#4B3BFF"/><stop offset="1" stop-color="#4B3BFF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowB" cx="95%" cy="70%" r="60%"><stop offset="0" stop-color="#00A7E0"/><stop offset="1" stop-color="#00A7E0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B7BFF"/><stop offset="1" stop-color="#3DD6F5"/></linearGradient>
+ </defs>
+ <rect width="512" height="512" rx="116" fill="#0A0D24"/>
+ <rect width="512" height="512" rx="116" fill="url(#glowA)"/>
+ <rect width="512" height="512" rx="116" fill="url(#glowB)" opacity=".75"/>
+ <circle cx="256" cy="256" r="164" fill="none" stroke="url(#mark)" stroke-width="26"/>
+ <circle cx="256" cy="256" r="164" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="26" stroke-dasharray="40 64" transform="rotate(-20 256 256)"/>
+ <path d="M220 178 Q200 166 200 190 V322 Q200 346 220 334 L330 270 Q350 256 330 242 Z" fill="#FFFFFF"/>
+</svg>

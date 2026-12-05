@@ -29,7 +29,7 @@
   if(idea&&!text)text=idea.text;
   const split=typeof rxSplitIsOn==='function'&&rxSplitIsOn();
   return '<section class="rxHome">'+
-   '<header class="rxHomeTop"><div class="rxLogo"><i>'+svg('<path d="M7 5l12 7-12 7z"/>')+'</i>ReelX</div><button type="button" class="rxBell" aria-label="Тренды дня" onclick="go(\'Тренды\')">'+svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>')+'</button></header>'+
+   '<header class="rxHomeTop"><div class="rxLogo"><img src="icon.svg?v=2" alt="" width="44" height="44"><span>Reel<b>X</b></span></div><button type="button" class="rxBell" aria-label="Тренды дня" onclick="go(\'Тренды\')">'+svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>')+'</button></header>'+
    '<div><h1 class="rxHeadline">Новый ролик</h1><p class="rxHomeSub">Выберите видео, добавьте текст — и создайте ролик.</p></div>'+
    // 1. Video
    '<div class="rxCard"><span class="rxStepTitle"><em>1</em>Видео</span>'+videoList()+
