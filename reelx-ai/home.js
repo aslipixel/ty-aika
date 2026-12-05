@@ -17,49 +17,76 @@
  };
  const DURS=[10,30,60];
  const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- let idea=null,busy=false;const seen=[];
- function ideaBox(){
-  if(!idea)return '';
-  return '<div class="rxIdeaBox" id="rxIdeaBox"><b>'+h(idea.title)+'</b><p>'+h(idea.text)+'</p><div class="rxIdeaActions"><button type="button" class="rxIdeaCopy" onclick="rxHomeCopy()">Скопировать</button><button type="button" class="primary rxGo" onclick="rxHomeUse()">Создать ролик'+svg('<path d="M5 12h14M13 6l6 6-6 6"/>')+'</button></div></div>';
+ let idea=null,busy=false,text='';const seen=[];
+ const mine=()=>typeof rxAssets==='undefined'?[]:rxAssets.filter(a=>a.selected&&a.origin==='local');
+ function videoList(){
+  const list=mine();
+  if(!list.length)return '<p class="rxHomeEmpty">Видео пока не выбрано.</p>';
+  return '<ul class="rxHomeFiles">'+list.map(a=>'<li><span>'+(a.kind==='image'?'Фото':'Видео')+'</span><b>'+h(a.name)+'</b><button type="button" aria-label="Убрать '+h(a.name)+'" onclick="rxHomeDrop('+rxAssets.indexOf(a)+')">×</button></li>').join('')+'</ul>';
  }
  window.rxHome=function(){
-  const today=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
   if(!DURS.includes(duration))duration=30;
+  if(idea&&!text)text=idea.text;
+  const split=typeof rxSplitIsOn==='function'&&rxSplitIsOn();
   return '<section class="rxHome">'+
    '<header class="rxHomeTop"><div class="rxLogo"><i>'+svg('<path d="M7 5l12 7-12 7z"/>')+'</i>ReelX</div><button type="button" class="rxBell" aria-label="Тренды дня" onclick="go(\'Тренды\')">'+svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>')+'</button></header>'+
-   '<div><h1 class="rxHeadline">Новый ролик</h1><p class="rxHomeSub">Напишите ключевые слова — ReelX предложит идею.</p></div>'+
-   '<div class="rxCard"><label for="rxHomeTopic">Ключевые слова</label><input id="rxHomeTopic" autocomplete="off" value="'+h(createState.prompt)+'" placeholder="Например: космос, Луна, факты" onkeydown="if(event.key===\'Enter\')rxHomeIdea()">'+
+   '<div><h1 class="rxHeadline">Новый ролик</h1><p class="rxHomeSub">Выберите видео, добавьте текст — и создайте ролик.</p></div>'+
+   // 1. Video
+   '<div class="rxCard"><span class="rxStepTitle"><em>1</em>Видео</span>'+videoList()+
+   '<label class="primary rxHomeAdd" for="rxHomeFile">'+svg('<path d="M12 5v14M5 12h14"/>')+'Добавить видео</label><input id="rxHomeFile" type="file" accept="video/*,image/*" multiple hidden onchange="rxHomeAddFiles(this)">'+
+   '<span class="rxDurLabel" id="rxFmtLabel">Формат</span><div class="rxDur rxFmt" role="group" aria-labelledby="rxFmtLabel"><button type="button" aria-pressed="'+!split+'" onclick="rxHomeSplit(false)">Обычное видео</button><button type="button" aria-pressed="'+split+'" onclick="rxHomeSplit(true)">Сплит-скрин</button></div></div>'+
+   // 2. Text
+   '<div class="rxCard"><span class="rxStepTitle"><em>2</em>Текст</span><label for="rxHomeTopic">Ключевые слова для идеи</label><input id="rxHomeTopic" autocomplete="off" value="'+h(createState.prompt)+'" placeholder="Например: космос, Луна, факты" onkeydown="if(event.key===\'Enter\')rxHomeIdea()">'+
    '<span class="rxDurLabel" id="rxDurLabel">Длительность ролика</span><div class="rxDur" role="group" aria-labelledby="rxDurLabel">'+DURS.map(d=>'<button type="button" aria-pressed="'+(d===duration)+'" onclick="rxHomeDur('+d+')">'+d+' сек</button>').join('')+'</div>'+
-   '<button type="button" class="primary rxIdeaBtn" id="rxIdeaBtn" onclick="rxHomeIdea()">'+svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>')+(idea?'Другая идея':'Идея')+'</button><small id="rxIdeaStatus" role="status"></small></div>'+
-   ideaBox()+
-   '<button type="button" class="rxDaily" onclick="rxHomeDaily()"><i>'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')+'</i><div><b>Серия дня</b><small>Этот день в истории · '+h(today)+'</small></div><em>'+svg('<path d="M7 5l12 7-12 7z"/>')+'</em></button>'+
+   '<div class="rxIdeaRow"><button type="button" class="primary rxIdeaBtn" id="rxIdeaBtn" onclick="rxHomeIdea()">'+svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>')+(idea?'Другая идея':'Идея')+'</button><button type="button" class="rxIdeaCopy" onclick="rxHomeCopy()">Скопировать</button></div>'+
+   (idea?'<b class="rxIdeaTitle">'+h(idea.title)+'</b>':'')+
+   '<label for="rxHomeText">Текст ролика</label><textarea id="rxHomeText" rows="6" placeholder="Напишите свой текст или нажмите «Идея»" oninput="rxHomeTyped(this)">'+h(text)+'</textarea>'+
+   '<div class="rxIdeaRow"><button type="button" class="rxIdeaCopy" onclick="rxHomeClear()">Удалить текст</button></div><small id="rxIdeaStatus" role="status"></small></div>'+
+   // 3. Create
+   '<button type="button" class="primary rxHomeCreate" onclick="rxHomeUse()">Создать ролик'+svg('<path d="M5 12h14M13 6l6 6-6 6"/>')+'</button>'+
   '</section>';
  };
  window.rxHomeReady=function(){};
  const status=t=>{const el=document.getElementById('rxIdeaStatus');if(el)el.textContent=t};
- window.rxHomeDur=function(d){duration=d;document.querySelectorAll('.rxDur button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===d+' сек')))};
+ const keep=()=>{const k=document.getElementById('rxHomeTopic');if(k)createState.prompt=k.value.trim();const t=document.getElementById('rxHomeText');if(t)text=t.value};
+ window.rxHomeTyped=el=>{text=el.value};
+ window.rxHomeDur=function(d){duration=d;document.querySelectorAll('.rxDur:not(.rxFmt) button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===d+' сек')))};
+ window.rxHomeSplit=function(on){if(typeof rxSplitSet==='function')rxSplitSet(on);document.querySelectorAll('.rxFmt button').forEach((b,i)=>b.setAttribute('aria-pressed',String(Boolean(i)===on)))};
+ window.rxHomeAddFiles=function(input){
+  keep();let added=0;
+  for(const f of input.files){const kind=f.type.startsWith('video/')?'video':f.type.startsWith('image/')?'image':'';if(!kind)continue;const src=URL.createObjectURL(f);rxURLs.push(src);rxAssets.push({src,kind,name:f.name,origin:'local',selected:true});added++}
+  if(added){createState.background='Фото и видео';render()}else status('Выберите видео или фото.');
+ };
+ window.rxHomeDrop=function(i){keep();const a=rxAssets[i];if(!a)return;rxAssets.splice(i,1);render()};
  window.rxHomeIdea=async function(){
-  if(busy)return;
-  const input=document.getElementById('rxHomeTopic'),kw=(input?.value||'').trim();
-  if(!kw){status('Напишите ключевые слова.');input?.focus();return}
-  createState.prompt=kw;busy=true;const btn=document.getElementById('rxIdeaBtn');if(btn)btn.disabled=true;status('Придумываем идею…');
+  if(busy)return;keep();
+  const kw=createState.prompt;
+  if(!kw){status('Напишите ключевые слова.');document.getElementById('rxHomeTopic')?.focus();return}
+  busy=true;const btn=document.getElementById('rxIdeaBtn');if(btn)btn.disabled=true;status('Придумываем идею…');
   try{
    const brief=typeof rxDurationBrief==='function'?rxDurationBrief(duration):'Ролик '+duration+' секунд.';
    const instruction='Придумай одну новую идею для короткого вертикального ролика по ключевым словам '+JSON.stringify(kw)+'. '+brief+' Дай короткое цепляющее название и полный готовый текст для титров, а не только описание.'+(seen.length?' Не повторяй эти идеи: '+seen.slice(-8).join('; ')+'.':'')+' Верни идеи в формате ответа API с title и text.';
    const data=await rxApi({provider:localStorage.getItem('reelx-provider')||cfg.provider||'deepseek',preset:presets.at(-1),duration,background:'Видео',difficulty:'',action:'ideas',topic:instruction});
    const list=(Array.isArray(data.ideas)?data.ideas:[]).map(e=>typeof e==='string'?{title:e,text:''}:{title:String(e.title||'').trim(),text:typeof rxCleanNarration==='function'?rxCleanNarration(e.text||''):String(e.text||'')}).filter(e=>e.title);
    if(!list.length)throw Error('Сервис не вернул идею. Нажмите ещё раз.');
-   idea=list.find(e=>!seen.includes(e.title))||list[0];seen.push(idea.title);
+   idea=list.find(e=>!seen.includes(e.title))||list[0];seen.push(idea.title);text=idea.text;
    render();
   }catch(e){status('Ошибка: '+e.message)}
   finally{busy=false;const b=document.getElementById('rxIdeaBtn');if(b)b.disabled=false}
  };
  window.rxHomeCopy=async function(){
-  if(!idea)return;const text=idea.title+'\n\n'+idea.text;
-  try{await navigator.clipboard.writeText(text);status('Идея скопирована.')}
-  catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();try{document.execCommand('copy');status('Идея скопирована.')}catch(_){status('Не удалось скопировать.')}t.remove()}
+  keep();const body=(idea&&text===idea.text?idea.title+'\n\n':'')+text;
+  if(!body.trim()){status('Сначала получите идею или напишите текст.');return}
+  try{await navigator.clipboard.writeText(body);status('Скопировано.')}
+  catch(e){const t=document.createElement('textarea');t.value=body;document.body.append(t);t.select();try{document.execCommand('copy');status('Скопировано.')}catch(_){status('Не удалось скопировать.')}t.remove()}
  };
- window.rxHomeUse=function(){if(!idea)return;createState.prompt=idea.title;draft=idea.text;if(preset===presets[0])preset=presets.at(-1);go('Создать')};
+ window.rxHomeClear=function(){keep();if(!text.trim())return;if(!confirm('Удалить текст ролика?'))return;text='';idea=null;render()};
+ window.rxHomeUse=function(){
+  keep();
+  if(!mine().length&&!text.trim()){status('Добавьте видео или текст.');return}
+  if(idea)createState.prompt=createState.prompt||idea.title;
+  draft=text;if(preset===presets[0])preset=presets.at(-1);
+  go('Создать');
+ };
  window.rxHomeGo=window.rxHomeUse;
- window.rxHomeDaily=function(){preset=presets[8];duration=30;go('Создать')};
 })();

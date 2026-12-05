@@ -9,6 +9,8 @@
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({on:st.on,source:st.source,ratio:st.ratio}))}catch(e){}};
  const active=()=>st.on&&typeof $==='function'&&$('rxMode')?.value!=='quiz'&&(st.source!=='upload'||Boolean(clip));
  window.rxSplitActive=active;
+ window.rxSplitIsOn=()=>st.on;
+ window.rxSplitSet=on=>{st.on=Boolean(on);save();document.getElementById('rxSplitBox')?._sync?.()};
 
  // Procedural loops: drawn in code, so they are always available and always exportable.
  function loop(ctx,w,h,t){
