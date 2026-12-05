@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = 'reelx-shell:' + scope + ':';
-const cacheName = cachePrefix + 'v52';
+const cacheName = cachePrefix + 'v53';
 const shell = [
   'index.html',
   'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'editor.js', 'themes.css', 'studio.html', 'studio.css', 'studio-workspace.js', 'montage-themes.js', 'home.js', 'trends.js', 'split-physics.js', 'split.js', 'simplify.js', 'manual.js', 'trim.js'

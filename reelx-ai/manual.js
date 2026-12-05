@@ -74,6 +74,10 @@
  function apply(){stylePane();soundPane();textPane();quizControls()}
  window.rxManualApply=apply;
  if(typeof edLayout==='function'){const layout=edLayout;edLayout=function(){const r=layout.apply(this,arguments);apply();return r}}
+
+ // One-time cleanup: auto-montage themes used to switch on colour filters that stayed saved.
+ try{if(!localStorage.getItem('reelx-look-reset-v1')){const look=JSON.parse(localStorage.getItem('reelx-look')||'{}')||{};Object.assign(look,{rxEffect:'none',rxBrightness:'100',rxContrast:'100',rxSaturation:'100',rxMotion:'none',rxTransition:'cut'});localStorage.setItem('reelx-look',JSON.stringify(look));localStorage.setItem('reelx-look-reset-v1','1');
+  for(const [id,v] of Object.entries({rxEffect:'none',rxBrightness:'100',rxContrast:'100',rxSaturation:'100'})){const el=document.getElementById(id);if(el){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}}}}catch(e){}
  // Theme music and theme cuts never run.
  if(typeof edAutoActive!=='undefined')edAutoActive=null;
 })();
