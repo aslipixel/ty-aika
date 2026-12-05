@@ -205,3 +205,14 @@ body[data-studio=true] .ed-window button.ed-window-close{display:grid;place-item
  .ed-clip-tools button{min-width:0;width:100%;min-height:44px;padding:5px 3px;font-size:12px;line-height:1.2}
  .ed-clip-tools .ed-clip-close{grid-column:span 2;color:#a1f2de}
 }
+
+/* iOS look for the studio: system dark greys with the iOS blue accent (matches the Cloud iOS app shell). */
+:root{--surface:#1C1C1E;--ink:#FFFFFF;--muted:#8E8E93;--line:#38383A;--accent:#0A84FF;--bright:#0B2A4A;font-family:Manrope,-apple-system,system-ui,sans-serif}
+html,body{background:#000;font-family:Manrope,-apple-system,system-ui,sans-serif}.ed-head{background:#1C1C1E}
+.ed-brand span{color:#fff}.ed-head .ed-export,.ed-shell button.primary,.ed-dialog button.primary{color:#fff}
+.ed-timeline-top .ed-scrub{accent-color:#0A84FF}
+.ed-clip{color:#D6E8FF;background:repeating-linear-gradient(90deg,#123B66,#123B66 26px,#164677 26px,#164677 52px)}
+.ed-auto .ed-auto-make{background:#0A84FF;color:#fff}
+.ed-frame .ed-empty-add::before{color:#0A84FF}
+.ed-window .ed-option[aria-pressed=true]{color:#64B5FF;border-color:#0A84FF}
+.ed-clip-tools .ed-clip-close{color:#64B5FF}
