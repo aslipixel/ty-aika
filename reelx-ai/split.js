@@ -2,9 +2,9 @@
 // Wraps the shared frame painters, so the studio preview and the export use the same layout.
 (function(){
  const KEY='reelx-split';
- const SOURCES=[['balls','Шарики'],['waves','Волны'],['spiral','Спираль'],['upload','Своё видео']];
+ const SOURCES=[...(window.rxPhysicsKinds||[]),['balls','Шарики'],['waves','Волны'],['spiral','Спираль'],['upload','Своё видео']];
  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
- const st=Object.assign({on:false,source:'balls',ratio:.5},read());
+ const st=Object.assign({on:false,source:window.rxPhysicsKinds?'trail':'balls',ratio:.5},read());
  let clip=null,clipUrl='';
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({on:st.on,source:st.source,ratio:st.ratio}))}catch(e){}};
  const active=()=>st.on&&typeof $==='function'&&$('rxMode')?.value!=='quiz'&&(st.source!=='upload'||Boolean(clip));
@@ -12,6 +12,7 @@
 
  // Procedural loops: drawn in code, so they are always available and always exportable.
  function loop(ctx,w,h,t){
+  if(window.rxPhysicsDraw?.(st.source,ctx,w,h,t))return;
   const u=Math.min(w,h);
   if(st.source==='waves'){
    const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0B1E5B');g.addColorStop(1,'#03223A');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
