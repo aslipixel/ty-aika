@@ -143,6 +143,20 @@ html,body{background:#101113;color:var(--ink)}.ed-head{background:#151619}
 .ed-auto-ideas:empty,.ed-auto-audiohint:empty{display:none}
 .ed-auto-ideas button{font-size:12px;min-height:33px;text-align:left;padding:5px 7px;background:#293732}
 .ed-auto-audiohint{display:block;color:#9be2d6;font-size:11px;margin:4px 0;overflow-wrap:anywhere}
+.ed-video-row{display:flex;align-items:stretch;gap:4px;min-width:0;height:47px}
+.ed-clip-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior-inline:contain;min-width:0;flex:1}
+.ed-filmstrip{display:flex;gap:3px;min-width:100%;width:max-content;height:100%;position:relative;padding:1px 5px 3px 1px}
+.ed-filmstrip button{position:relative;display:grid;align-content:end;justify-items:start;min-width:82px;width:var(--ed-width,100px);height:40px;padding:0 6px 4px;margin:0;overflow:hidden;border:1px solid #52545d;border-radius:4px;background:linear-gradient(128deg,#343944,#232630);color:#fff;font-size:10px;font-weight:720}
+.ed-filmstrip button[aria-pressed=true]{border:2px solid #ff4168;padding:0 5px 3px}
+.ed-filmstrip button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;pointer-events:none}
+.ed-filmstrip button span{z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;border-radius:3px;background:#141417c9;padding:2px 3px;font-size:9px}
+.ed-filmstrip .ed-playhead{width:2px;height:40px;background:#fff;position:absolute;top:1px;left:var(--ed-head,1px);z-index:3;pointer-events:none;box-shadow:0 0 2px #191922}
+.ed-filmstrip .ed-playhead::before{content:'';position:absolute;width:6px;height:5px;border-radius:0 0 3px 3px;background:white;left:-2px;top:0}
+.ed-filmstrip .ed-no-clips{display:flex;align-items:center;font-size:11px;padding:0 10px 0 8px;color:#b9bac3;height:37px;white-space:nowrap}
+.ed-timeline .ed-film-add{height:40px;width:36px;flex:0 0 36px;padding:0;margin:1px 0 0;color:#17191d;background:#f4f4f8;border-color:#f4f4f8;font-size:23px;line-height:1}
+.ed-clip-tools{display:flex;flex-wrap:wrap;gap:4px}.ed-clip-tools button{margin:0;width:auto;padding:3px 6px;min-height:30px;background:#303139;color:#f2f2f8;border-color:#4b4d57;font-size:10px}
+.ed-clip-tools .ed-clip-close{margin-left:auto}.ed-clip-tools .ed-clip-action{flex:1}
+.ed-clip-tools button:disabled{opacity:.42}
 </style><main><h1>▷ ReelX <span>AI</span></h1><div id="view"></div></main><nav id="nav"></nav><script src="./editor.js?v=30"></script><script>
 for(const key of ['reelx-provider','reelx-personal','reelx-pixabay','reelx-owner']){try{const old=sessionStorage.getItem(key);if(old!==null&&localStorage.getItem(key)===null)localStorage.setItem(key,old);sessionStorage.removeItem(key)}catch(e){console.warn('ReelX: credential migration unavailable')}}
 const presets=['❓ Вопрос — ответ','5️⃣ 5 фактов','🔟 10 фактов','🏆 ТОП-5','🧠 Викторина','⚖️ Миф или правда','💡 А вы знали?','📖 История','📅 Этот день в истории — 3–5 фактов','🆚 Сравнение','🎯 Советы','📰 Новости','🎬 Свободный формат'];const topics=['Выберите тему','Страны и флаги','История','Космос','Авто','Строительство','Природа','Технологии','Путешествия','Своя тема'];let createState={topic:'Выберите тему',prompt:'',rxOwnText:'',background:'Видео',difficulty:'По нарастающей'},page='Главная',preset=presets[0],duration=30,projects=JSON.parse(localStorage.getItem('reelx-projects')||'[]'),draft='',rxOwnNarration=false,rxScriptRevision=0,ideas=[],cfg=JSON.parse(localStorage.getItem('reelx-config')||'{}');const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function go(p){if(p==='Пресеты')p='Главная';if(p==='Идеи')p='Создать';if(p===page)return;if(rxBusy){alert('Сначала завершите или остановите монтаж.');return}if($('draft')){draft=$('draft').value;for(const k of Object.keys(createState))if($(k))createState[k]=$(k).value;if($('preset'))preset=$('preset').value}rxLibraryClear();page=p;render()}function tiles(indices){return '<div class="grid">'+indices.map(i=>{const p=presets[i];return '<button class="tile" onclick="pick('+i+')"><span>'+p.split(' ')[0]+'</span>'+esc(p.substring(p.indexOf(' ')+1))+'</button>'}).join('')+'</div>'}function pick(i){preset=presets[i];go('Создать')}function render(){ $('nav').innerHTML=['Главная','Создать','Проекты','Настройки'].map((p,i)=>'<button onclick="go(\''+p+'\')" class="'+(p===page?'active':'')+'"><span>'+['⌂','＋','▣','⚙'][i]+'</span>'+p+'</button>').join('');let v=$('view');if(page==='Главная'){v.innerHTML='<div class="rxStep"><h2>Новый ролик</h2><p><small>Напишите сценарий, выберите оформление и скачайте видео.</small></p><button class="primary" onclick="go(\'Создать\')">Создать ролик</button></div><section class="rxQuick"><h2>Быстрый старт</h2>'+tiles([7,8,1,4])+'<details class="rxMore"><summary>Все остальные форматы</summary>'+tiles([0,2,3,5,6,9,10,11,12])+'</details></section>';return}if(page==='Настройки'){v.innerHTML='<h2>Настройки приложения</h2><div class="rxStep"><h3>Подключения</h3><label for="provider">ИИ для сценариев</label><select id="provider"><option value="deepseek">DeepSeek</option><option value="gemini">Gemini</option></select><label for="personalKey">Ключ для сценариев</label><input id="personalKey" type="password" autocomplete="off"><details class="rxAdvanced"><summary>Поиск фото и видео · Pixabay</summary><label for="pixabayKey">Ключ Pixabay</label><input id="pixabayKey" type="password" autocomplete="off"></details><details class="rxAdvanced"><summary>Голос · Gemini</summary><label for="geminiTtsKey">Отдельный ключ Gemini для озвучки</label><input id="geminiTtsKey" type="password" autocomplete="off"><small>Если поле пустое, ReelX использует ключ для сценариев, когда выбран Gemini.</small></details><details class="rxAdvanced"><summary>Доступ владельца</summary><label for="ownerToken">Код владельца</label><input id="ownerToken" type="password" autocomplete="off"></details><button id="connect" class="primary">Сохранить подключения</button><small id="connectionStatus" role="status"></small><details class="rxAdvanced"><summary>Данные на этом устройстве</summary><p><small>Ключи сохраняются в браузере на этом устройстве. Не сохраняйте их на общедоступном устройстве.</small></p><button id="forgetKeys" type="button">Удалить сохранённые ключи</button></details></div>'; $('provider').value=localStorage.getItem('reelx-provider')||cfg.provider||'deepseek';$('personalKey').value=localStorage.getItem('reelx-personal')||'';$('pixabayKey').value=localStorage.getItem('reelx-pixabay')||'';$('ownerToken').value=localStorage.getItem('reelx-owner')||'';$('geminiTtsKey').value=localStorage.getItem('reelx-gemini-tts')||'';$('connect').onclick=()=>{cfg.provider=$('provider').value;localStorage.setItem('reelx-provider',cfg.provider);localStorage.setItem('reelx-pixabay',$('pixabayKey').value.trim());localStorage.setItem('reelx-personal', $('personalKey').value.trim());localStorage.setItem('reelx-owner',$('ownerToken').value.trim());localStorage.setItem('reelx-gemini-tts',$('geminiTtsKey').value.trim());$('connectionStatus').textContent='Подключение сохранено на этом устройстве.'};$('forgetKeys').onclick=()=>{if(!confirm('Удалить все сохранённые ключи ReelX AI с этого устройства?'))return;for(const k of ['reelx-provider','reelx-personal','reelx-pixabay','reelx-owner']){localStorage.removeItem(k);sessionStorage.removeItem(k)}localStorage.removeItem('reelx-gemini-tts');cfg.provider='deepseek';$('provider').value='deepseek';for(const id of ['personalKey','pixabayKey','ownerToken','geminiTtsKey'])$(id).value='';$('connectionStatus').textContent='Ключи удалены.'};return}if(page==='Проекты'){v.innerHTML='<h2>Мои проекты</h2><h3>Готовые видео</h3><div id="rxLibrary"></div><label>Добавить ранее скачанное видео из файлов устройства<input type="file" accept="video/*" onchange="rxImportVideo(this)"></label><h3>Черновики сценариев</h3>'+projects.map((p,i)=>'<div class="panel"><b>'+esc(p.title)+'</b><pre>'+esc(p.text)+'</pre><button onclick="projects.splice('+i+',1);save();render()">Удалить</button></div>').join('');rxShowLibrary();return}v.innerHTML='<section class="rxStep" aria-labelledby="rxScriptTitle"><h2 id="rxScriptTitle">1. Сценарий</h2><label for="topic">Тема</label><select id="topic">'+topics.map(t=>'<option>'+t+'</option>').join('')+'</select><label for="prompt">Запрос для ИИ <small>(необязательно)</small></label><textarea id="prompt" rows="2" placeholder="Например: как хамелеон меняет цвет"></textarea><div id="rxOwnBlock" hidden><label for="rxOwnText">Мой текст для ролика</label><textarea id="rxOwnText" rows="5" placeholder="Вставь готовый текст, который должен быть в ролике"></textarea><small>ReelX использует этот текст без переписывания. Если поле пустое, сценарий создаётся по запросу.</small></div><label for="preset">Формат ролика</label><select id="preset">'+presets.map(p=>'<option '+(p===preset?'selected':'')+'>'+p+'</option>').join('')+'</select><label for="rxLength">Длительность</label><select id="rxLength" onchange="duration=Number(this.value)">'+[10,30,60,120,180,300,600].map(d=>'<option value="'+d+'" '+(d===duration?'selected':'')+'>'+(d>=180?d/60+' мин':d+' сек')+'</option>').join('')+'</select><div id="rxBackgroundField"><label>Фон</label><select id="background" onchange="rxBackgroundChanged()"><option>Видео</option><option>Фото</option><option>Фото и видео</option></select></div><div id="rxDifficulty"><label>Сложность викторины</label><select id="difficulty"><option>По нарастающей</option><option>Лёгкая</option><option>Средняя</option><option>Сложная</option></select></div><button class="primary" id="rxScriptMake" onclick="generate(false)">✦ Создать сценарий</button><button type="button" class="rxSecondary" onclick="generate(true)">💡 Подобрать идею</button><small id="status" role="status"></small><div id="results"></div><div id="rxQuizSlot"></div><label for="draft">Текст сценария</label><textarea id="draft" rows="5" placeholder="Здесь появится сценарий. Можно также вставить свой текст.">'+esc(draft)+'</textarea><div class="rxActions"><button onclick="draft=$(\'draft\').value;projects.push({title:$(\'prompt\').value||$(\'topic\').value,text:draft});save();go(\'Проекты\')">Сохранить черновик</button><button onclick="navigator.clipboard.writeText($(\'draft\').value)">Копировать</button></div></section><div class="panel" id="rxMediaPanel"><label for="rxUploadMedia">Загрузить свои фото или видео</label><input id="rxUploadMedia" type="file" accept="image/*,video/*" multiple onchange="preview(this.files)"><details class="rxAdvanced"><summary>Поиск в Pixabay</summary><input id="rxBrowseQuery" placeholder="Например: moon full view"><select id="rxBrowseKind"><option value="all">Фото и видео</option><option value="image">Только фотографии</option><option value="video">Только видео</option></select><button type="button" class="primary" id="rxBrowseSearch">Найти материалы</button><small id="rxBrowseStatus" role="status">Сначала показываются подходящие по теме и качеству кадры; ищем видео под 9:16 и длину ролика.</small><div class="media" id="rxBrowseResults"></div></details><h3>Выбранные материалы</h3><div class="media" id="media"></div></div>';for(const [k,v] of Object.entries(createState))if($(k))$(k).value=v;rxPanel();rxSimplifyLayout();rxOwnTextInit()}function save(){localStorage.setItem('reelx-projects',JSON.stringify(projects))}function preview(files){let added=0;for(const f of files){const kind=f.type.startsWith('video/')?'video':f.type.startsWith('image/')?'image':'';if(!kind||!rxAllowedKind(kind,$('background').value))continue;const src=URL.createObjectURL(f);rxURLs.push(src);rxAdd(src,kind,f.name,'local');added++}if(!added)$('status').textContent='Выберите файлы подходящего типа фона.'}function rxOwnTextInit(){
@@ -262,6 +276,7 @@ function edClockUpdate(){
  $('edClock').textContent=edClock(edTime)+' / '+edClock(length);
  $('edVoiceTrack').classList.toggle('ed-empty',!edAudio);
  $('edTextTrack').classList.toggle('ed-empty',!$('draft').value.trim());
+ edFilmUpdate(length);
 }
 function edTimeline(){
  const tl=edNode('section','ed-timeline');tl.setAttribute('aria-label','Монтажная шкала');
@@ -270,7 +285,7 @@ function edTimeline(){
  scrub.addEventListener('input',()=>{edPause();edTime=Number(scrub.value);if(edAudio&&Number.isFinite(edAudio.duration))edAudio.currentTime=Math.min(edTime,edAudio.duration);edClockUpdate();edSchedule()});
  top.append(play,clock,scrub);
  const tracks=edNode('div','ed-tracks'),clip=edNode('div','ed-clip','Видео'),text=edNode('div','ed-clip ed-cc','Титры'),voice=edNode('div','ed-clip ed-vox','Голос');
- text.id='edTextTrack';voice.id='edVoiceTrack';tracks.append(clip,text,voice);tl.append(top,tracks);return tl;
+ text.id='edTextTrack';voice.id='edVoiceTrack';tracks.append(clip,text,voice);tl.append(top,tracks);edFilmAttach(tracks,clip);return tl;
 }
 function edPause(){
  if(edPlayback)cancelAnimationFrame(edPlayback);edPlayback=0;edAudio?.pause();
@@ -315,12 +330,13 @@ async function edPaint(rev){
  try{
   const wide=$('rxAspect').value==='horizontal',w=wide?640:360,h=wide?360:640,quiz=$('rxMode').value==='quiz';
   const all=quiz?[]:rxAssets.filter(a=>a.selected&&rxAllowedKind(a.kind,$('background').value));
-  const t=Math.min(edTime,edDuration()-.04),slot=all.length?Math.min(all.length-1,Math.floor(t/edDuration()*all.length)):0,asset=all[slot];
-  const clipTime=Math.max(0,t-slot*(edDuration()/Math.max(1,all.length)));edClockUpdate();
+  const length=edDuration(),t=Math.max(0,Math.min(edTime,length-.015)),parts=edFilmParts(all,length),part=parts.find(z=>t<z.start+z.span)||parts.at(-1),asset=part?.asset;
+  const clipTime=Math.max(0,t-(part?.start||0));edClockUpdate();
   canvas.parentElement.dataset.wide=String(wide);$('edRatio').textContent=wide?'16:9':'9:16';
   if(asset){media=await edMedia(asset.src,()=>rxLoad(asset));edQualityPut(asset.src,{width:media.videoWidth||media.naturalWidth,height:media.videoHeight||media.naturalHeight,duration:rxClipSeconds(media.duration)});await edSeek(media,clipTime)}
   if(!asset&&rxStyle.bg!=='none'&&rxStyle.bg!=='animated'){styleVideo=await edMedia('style:'+rxStyle.bg+':'+rxStyleURL,rxStyleLoadVideo);await edSeek(styleVideo,t)}
   if(rev!==edRevision||!canvas.isConnected||rxBusy)return;
+  edFilmUpdate(length);
   if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;
   const ctx=canvas.getContext('2d',{alpha:false}),mode=asset?rxAssetFraming(asset,$('rxFraming').value,wide):'contain';
   const q=quiz?rxQuizRead():[];
@@ -335,7 +351,7 @@ async function edPaint(rev){
 
 }
 render=function(){
- edRevision++;clearTimeout(edTimer);edPause();edDropMedia();edSetAudio(null);edTime=0;document.body.dataset.studio=String(page==='Создать');$('view').classList.toggle('ed-outer',page!=='Создать');
+ edRevision++;clearTimeout(edTimer);edPause();edDropMedia();edSetAudio(null);edTime=0;edFilmSelected=null;document.body.dataset.studio=String(page==='Создать');$('view').classList.toggle('ed-outer',page!=='Создать');
  edPreviousRender();edHeader();if(page==='Создать')edLayout();
 };
 const edAutoThemes=[
@@ -701,6 +717,129 @@ function edAutoInputs(dialog,caption,refresh,status){
   $('prompt').value=ideaTopic||(select.value==='Своя тема'?own.value:'');
   createState.topic=$('topic').value;createState.prompt=$('prompt').value;
  }};
+}
+
+const edFilmThumbs=new Map(),edFilmTokens=new WeakMap();let edFilmNext=0,edFilmSelected=null,edFilmBusy=0;const edFilmQueue=[];
+function edFilmId(a){if(!edFilmTokens.has(a))edFilmTokens.set(a,++edFilmNext);return edFilmTokens.get(a)}
+function edFilmAssets(){return $('rxMode')?.value==='quiz'?[]:rxAssets.filter(a=>a.selected&&rxAllowedKind(a.kind,$('background')?.value))}
+function edFilmParts(assets,length){
+ const planned=assets.length&&rxSceneTopic===rxCurrentTopic()&&assets.length===rxScenes.length&&assets.every((a,i)=>a.sceneId===rxScenes[i].id);
+ const weights=planned?rxScenes.map(s=>Math.max(1,s.weight||1)):assets.map(()=>1);
+ const sum=weights.reduce((a,b)=>a+b,0)||1;let start=0;
+ return assets.map((asset,i)=>{const span=length*weights[i]/sum;const part={asset,start,span};start+=span;return part});
+}
+function edFilmThumbnails(){
+ while(edFilmQueue.length&&edFilmBusy<2){
+  const job=edFilmQueue.shift();edFilmBusy++;
+  edFilmBuildThumb(job.asset).then(job.resolve,()=>job.resolve('')).finally(()=>{edFilmBusy--;edFilmThumbnails()});
+ }
+}
+function edFilmThumb(asset){
+ const key=asset.src;if(edFilmThumbs.has(key))return edFilmThumbs.get(key);
+ if(edFilmThumbs.size>=72)edFilmThumbs.delete(edFilmThumbs.keys().next().value);
+ const p=new Promise(resolve=>edFilmQueue.push({asset:{kind:asset.kind,src:key},resolve}));
+ edFilmThumbs.set(key,p);edFilmThumbnails();return p;
+}
+function edFilmBuildThumb(asset){
+ return new Promise(resolve=>{
+  const movie=asset.kind==='video',e=document.createElement(movie?'video':'img');let done=false,time;
+  e.crossOrigin='anonymous';if(movie){e.preload='auto';e.playsInline=true;e.muted=true}
+  const finish=(ok)=>{
+   if(done)return;done=true;clearTimeout(time);let data='';
+   if(ok)try{edQualityPut(asset.src,{width:movie?e.videoWidth:e.naturalWidth,height:movie?e.videoHeight:e.naturalHeight,duration:movie?rxClipSeconds(e.duration):0});const p=document.createElement('canvas');p.width=152;p.height=86;const ctx=p.getContext('2d',{alpha:false});rxDraw(ctx,e,152,86,1,'cover');data=p.toDataURL('image/jpeg',.72)}catch{}
+   e.onerror=e.onload=e.onloadeddata=e.onseeked=null;if(movie)e.pause();e.removeAttribute('src');if(movie)e.load();resolve(data);
+  };
+  if(movie){e.onloadeddata=()=>{const t=Number.isFinite(e.duration)?Math.min(e.duration*.19,.8):0;
+   if(t>.06){e.onseeked=()=>finish(true);try{e.currentTime=t;return}catch{}}
+   finish(true)
+  };}else e.onload=()=>finish(true);
+  e.onerror=()=>finish(false);time=setTimeout(()=>finish(movie&&e.readyState>=2),2400);e.src=asset.src;if(movie)e.load()
+ });
+}
+function edFilmJump(t){
+ const s=$('edScrub');if(!s)return;
+ s.value=String(Math.max(0,Math.min(edDuration(),t)));
+ s.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function edFilmMove(asset,dir){
+ if(rxBusy)return;
+ const items=edFilmAssets(),i=items.indexOf(asset),b=items[i+dir];
+ if(i<0||!b)return;
+ const ia=rxAssets.indexOf(asset),ib=rxAssets.indexOf(b),sa=asset.sceneId,sb=b.sceneId;
+ [rxAssets[ia],rxAssets[ib]]=[b,asset];
+ // Swap the displayed clips, not the text of the scenes.
+ if(sa&&sb&&rxScenes.some(z=>z.id===sa)&&rxScenes.some(z=>z.id===sb)){
+  asset.sceneId=sb;b.sceneId=sa;
+  for(const [id,a] of [[sa,b],[sb,asset]]){const z=rxScenes.find(x=>x.id===id);z.asset={...z.asset,url:a.src,kind:a.kind,page:a.page,author:a.author,duration:a.duration}}
+  rxSceneList();
+ }
+ rxList();rxMediaPreview();
+ const part=edFilmParts(edFilmAssets(),edDuration()).find(x=>x.asset===asset);
+ if(part)edFilmJump(part.start+.05);
+}
+function edFilmAttach(tracks,clip){
+ const row=edNode('div','ed-video-row'),scroll=edNode('div','ed-clip-scroll'),strip=edNode('div','ed-filmstrip'),tools=edNode('div','ed-clip-tools'),x=edNode('i','ed-playhead');
+ scroll.id='edClipScroll';strip.id='edFilmstrip';strip.setAttribute('aria-label','Видеодорожка');row.id='edFilmRow';tools.id='edClipTools';tools.hidden=true;
+ const file=edNode('input');file.type='file';file.accept='image/*,video/*';file.multiple=true;file.hidden=true;
+ const add=edBtn('+','ed-film-add',()=>{if(!rxBusy)file.click()});add.setAttribute('aria-label','Добавить фото или видео');
+ file.onchange=()=>{
+  if(rxBusy||!file.files.length)return;
+  if($('rxMode').value==='quiz'){$('preset').value=presets.at(-1);$('preset').dispatchEvent(new Event('change'))}
+  $('background').value='Фото и видео';createState.background='Фото и видео';
+  preview(file.files);file.value='';const last=edFilmAssets().at(-1);if(last){edFilmSelected=last;edFilmUpdate(edDuration());const p=edFilmParts(edFilmAssets(),edDuration()).at(-1);edFilmJump(p.start+.05);requestAnimationFrame(()=>$('edFilmstrip')?.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'}))}
+ };
+ const left=edBtn('←','',()=>edFilmMove(edFilmSelected,-1)),right=edBtn('→','',()=>edFilmMove(edFilmSelected,1));
+ left.id='edClipLeft';right.id='edClipRight';left.setAttribute('aria-label','Переместить клип раньше');right.setAttribute('aria-label','Переместить клип позже');
+ const framing=edBtn('Кадр целиком','ed-clip-action',()=>{
+  if(!edFilmSelected||rxBusy)return;
+  const a=edFilmSelected;const now=rxAssetFraming(a,$('rxFraming').value,$('rxAspect').value==='horizontal');
+  $('rxFraming').value='auto';a.framing=now==='contain'?'cover':'contain';rxMediaPreview();edFilmUpdate(edDuration());edSchedule()
+ });framing.id='edClipFit';
+ const replace=edBtn('Заменить','ed-clip-action',()=>{if(edFilmSelected&&!rxBusy)rxReplaceLocal(edFilmSelected)});
+ const hide=edBtn('Скрыть','',()=>{
+  if(!edFilmSelected||rxBusy)return;
+  edFilmSelected.selected=false;edFilmSelected=null;edTime=0;rxList();rxMediaPreview();edSchedule()
+ });hide.title='Убрать из монтажа, не удаляя файл';
+ const finish=edBtn('Готово','ed-clip-close',()=>{edFilmSelected=null;edFilmUpdate(edDuration())});
+ tools.append(left,right,framing,replace,hide,finish);
+ x.hidden=true;x.setAttribute('aria-hidden','true');strip.append(x);scroll.append(strip);row.append(scroll,add,file);clip.replaceWith(row);tracks.after(tools);
+ return row;
+}
+function edFilmUpdate(length){
+ const strip=$('edFilmstrip');if(!strip)return;
+ const items=edFilmAssets(),parts=edFilmParts(items,length),signature=items.map(a=>edFilmId(a)+':'+a.src+':'+a.name).join('|');
+ if(edFilmSelected&&!items.includes(edFilmSelected))edFilmSelected=null;
+ const x=strip.querySelector('.ed-playhead');
+ if(strip.dataset.signature!==signature){
+  strip.dataset.signature=signature;strip.replaceChildren(x);
+  if(!items.length)strip.append(edNode('span','ed-no-clips','＋ Добавьте свой первый клип'));
+  parts.forEach(({asset},i)=>{
+   const b=edBtn('','',()=>{
+    if(rxBusy)return;
+    const part=edFilmParts(edFilmAssets(),edDuration()).find(z=>z.asset===asset);
+    if(!part)return;edFilmSelected=asset;edFilmJump(part.start+.05);edFilmUpdate(edDuration());
+   });
+   b.dataset.clip=String(edFilmId(asset));b.setAttribute('aria-label','Клип '+(i+1)+': '+asset.name);b.append(edNode('span','',String(i+1)+' · '+asset.name));strip.append(b);
+   const src=asset.src;edFilmThumb(asset).then(url=>{if(!url||!b.isConnected||asset.src!==src)return;const thumb=edNode('img');thumb.alt='';thumb.src=url;b.prepend(thumb)});
+  });
+ }
+ x.hidden=!items.length;
+ if(parts.length){
+  const active=Math.max(0,parts.findIndex(z=>edTime<z.start+z.span));const idx=edTime>=length?parts.length-1:active;
+  const buttons=Array.from(strip.querySelectorAll('button[data-clip]'));
+  buttons.forEach((b,i)=>{
+   b.setAttribute('aria-pressed',String(parts[i].asset===edFilmSelected));
+   const width=Math.max(82,Math.min(245,Math.ceil(parts[i].span/length*280)))+'px';
+   if(b.style.getPropertyValue('--ed-width')!==width)b.style.setProperty('--ed-width',width)
+  });
+  const a=parts[idx],button=buttons[idx];
+  if(a&&button){const f=Math.max(0,Math.min(1,(edTime-a.start)/a.span)),offset=Math.min(button.offsetLeft+button.offsetWidth-1,button.offsetLeft+f*button.offsetWidth);strip.style.setProperty('--ed-head',offset+'px');const scroll=$('edClipScroll');if(edPlayback&&(offset>scroll.scrollLeft+scroll.clientWidth-9||offset<scroll.scrollLeft))scroll.scrollLeft=Math.max(0,offset-18)}
+ }
+ const tools=$('edClipTools');tools.hidden=!edFilmSelected;
+ if(edFilmSelected){
+  const i=items.indexOf(edFilmSelected);$('edClipLeft').disabled=i<=0;$('edClipRight').disabled=i>=items.length-1;
+  $('edClipFit').textContent=rxAssetFraming(edFilmSelected,$('rxFraming').value,$('rxAspect').value==='horizontal')==='contain'?'Заполнить кадр':'Кадр целиком';
+ }
 }
 
 page='Создать';preset=presets.at(-1);render();
