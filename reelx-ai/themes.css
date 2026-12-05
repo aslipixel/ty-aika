@@ -205,3 +205,5 @@ button,summary,select,a,label{touch-action:manipulation}
 .rxHomeCreate svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .rxDur.rxFmt{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rxCard .rxHomeAdd{font-size:17px;font-weight:800;text-transform:none;letter-spacing:0;color:var(--on);margin:0}
+.rxHomeFiles b small{font-weight:600;color:var(--acc2);font-size:12px}
+.rxHomeFiles .rxHomeTrim,html .rxHomeFiles .rxHomeTrim{flex:0 0 auto;width:auto;padding:0 12px;font-size:13px;font-weight:700}

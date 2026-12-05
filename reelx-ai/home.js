@@ -22,7 +22,7 @@
  function videoList(){
   const list=mine();
   if(!list.length)return '<p class="rxHomeEmpty">Видео пока не выбрано.</p>';
-  return '<ul class="rxHomeFiles">'+list.map(a=>'<li><span>'+(a.kind==='image'?'Фото':'Видео')+'</span><b>'+h(a.name)+'</b><button type="button" aria-label="Убрать '+h(a.name)+'" onclick="rxHomeDrop('+rxAssets.indexOf(a)+')">×</button></li>').join('')+'</ul>';
+  return '<ul class="rxHomeFiles">'+list.map(a=>{const i=rxAssets.indexOf(a),from=typeof rxTrimLabel==='function'?rxTrimLabel(a):'';return '<li><span>'+(a.kind==='image'?'Фото':'Видео')+'</span><b>'+h(a.name)+(from?' <small>'+h(from)+'</small>':'')+'</b>'+(a.kind==='video'?'<button type="button" class="rxHomeTrim" onclick="rxHomeTrim('+i+')">Отрезок</button>':'')+'<button type="button" class="rxHomeX" aria-label="Убрать '+h(a.name)+'" onclick="rxHomeDrop('+i+')">×</button></li>'}).join('')+'</ul>';
  }
  window.rxHome=function(){
   if(!DURS.includes(duration))duration=30;
@@ -57,6 +57,7 @@
   for(const f of input.files){const kind=f.type.startsWith('video/')?'video':f.type.startsWith('image/')?'image':'';if(!kind)continue;const src=URL.createObjectURL(f);rxURLs.push(src);rxAssets.push({src,kind,name:f.name,origin:'local',selected:true});added++}
   if(added){createState.background='Фото и видео';render()}else status('Выберите видео или фото.');
  };
+ window.rxHomeTrim=function(i){keep();const a=rxAssets[i];if(!a||typeof rxTrimOpen!=='function')return;const n=Math.max(1,mine().filter(x=>x.kind==='video').length);rxTrimOpen(a,duration/n,()=>render())};
  window.rxHomeDrop=function(i){keep();const a=rxAssets[i];if(!a)return;rxAssets.splice(i,1);render()};
  window.rxHomeIdea=async function(){
   if(busy)return;keep();
