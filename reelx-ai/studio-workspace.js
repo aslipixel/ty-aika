@@ -308,16 +308,39 @@ function edThemePanel(host){
  const rail=edNode('div','ed-auto-rail');rail.setAttribute('aria-label','Темы автомонтажа');
  const note=edNode('small','ed-theme-note'),status=edNode('small');status.setAttribute('role','status');
  const family=edNode('select');family.setAttribute('aria-label','Коллекция тем');
- for(const [key,label] of [...Object.entries(reelFamilies).map(([k,v])=>[k,v.name]),['user','Загруженные'],['classic','Классические']])family.add(new Option(label,key));
+ for(const [key,label] of [...Object.entries(reelFamilies).map(([k,v])=>[k,v.name]),['user','Мои темы'],['classic','Классические']])family.add(new Option(label,key));
  const pack=edNode('input');pack.type='file';pack.accept='.json,application/json';pack.hidden=true;
- const library=edDetails('Загрузить или скачать тему');library.className='ed-pack';
+ const library=edDetails('Мои темы');library.className='ed-pack';
  const download=edBtn('Скачать выбранную тему','',()=>{
    const base=selected.base||selected.id;
    const data={format:'reelx-theme-v1',themes:[{base,name:selected.name,bpm:selected.bpm,beats:selected.beats}]};
    const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
    a.href=url;a.download=base+'.reelx.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  });
- library.append(edBtn('Загрузить файл тем','',()=>pack.click()),download,pack);
+ function makePersonalTheme(){
+  const initial=reelCatalog.find(p=>p.id===(selected.base||selected.id))||reelCatalog[0];
+  const windowEl=edNode('dialog','ed-window'),head=edWindowHead('Новая тема',()=>windowEl.close());
+  const form=edNode('form'),message=edNode('small');message.setAttribute('role','status');
+  const field=(title,control)=>{const label=edNode('label','',title);label.style.display='block';label.append(control);form.append(label)};
+  const name=edNode('input');name.required=true;name.maxLength=70;name.placeholder='Название темы';field('Название',name);
+  const base=edNode('select');for(const p of reelCatalog)base.add(new Option(p.name,p.id));base.value=initial.id;field('На основе',base);
+  const tempo=edNode('input');tempo.type='number';tempo.min='45';tempo.max='200';tempo.required=true;tempo.value=selected.bpm||initial.bpm;field('Темп музыки, BPM',tempo);
+  base.onchange=()=>{tempo.value=reelCatalog.find(p=>p.id===base.value).bpm};
+  const save=edNode('button','','Сохранить тему');save.type='submit';form.append(message,save);
+  form.onsubmit=e=>{e.preventDefault();try{
+   const source=reelCatalog.find(p=>p.id===base.value),title=name.value.trim();
+   const entries=reelUserThemes();
+   if(entries.some(p=>p.name===title))throw Error('Тема с таким названием уже есть.');
+   if(entries.length>=60)throw Error('В коллекции уже 60 своих тем.');
+   const beats=source===initial&&selected.beats?selected.beats:source.beats;
+   const data={format:'reelx-theme-v1',themes:[...entries,{base:source.id,name:title,bpm:Number(tempo.value),beats}]};
+   const saved=reelThemeFile(data);localStorage.setItem('reelx-theme-pack',JSON.stringify(data));
+   windowEl.close();family.value='user';showFamily();choose(reelImported(saved).at(-1));
+  }catch(error){message.textContent=error.message}};
+  windowEl.append(head,form);$('view').append(windowEl);
+  windowEl.addEventListener('close',()=>windowEl.remove(),{once:true});edShow(windowEl);
+ }
+ library.append(edBtn('Добавить свою тему','',makePersonalTheme),edBtn('Загрузить файл тем','',()=>pack.click()),download,pack);
  pack.onchange=async()=>{
    try{const file=pack.files[0];if(!file)return;if(file.size>100000)throw Error('Файл тем слишком большой.');
     const incoming=reelThemeFile(JSON.parse(await file.text())),entries=reelUserThemes();
