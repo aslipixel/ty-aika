@@ -55,7 +55,10 @@
  window.rxHomeAddFiles=function(input){
   keep();let added=0;
   for(const f of input.files){const kind=f.type.startsWith('video/')?'video':f.type.startsWith('image/')?'image':'';if(!kind)continue;const src=URL.createObjectURL(f);rxURLs.push(src);rxAssets.push({src,kind,name:f.name,origin:'local',selected:true});added++}
-  if(added){createState.background='Фото и видео';render()}else status('Выберите видео или фото.');
+  if(added){createState.background='Фото и видео';render();
+   // Open the timeline right away for the first new video.
+   const first=rxAssets.slice(-added).find(x=>x.kind==='video');if(first)rxHomeTrim(rxAssets.indexOf(first));
+  }else status('Выберите видео или фото.');
  };
  window.rxHomeTrim=function(i){keep();const a=rxAssets[i];if(!a||typeof rxTrimOpen!=='function')return;const n=Math.max(1,mine().filter(x=>x.kind==='video').length);rxTrimOpen(a,duration/n,()=>render())};
  window.rxHomeDrop=function(i){keep();const a=rxAssets[i];if(!a)return;rxAssets.splice(i,1);render()};
