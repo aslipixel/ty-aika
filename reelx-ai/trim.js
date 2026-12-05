@@ -111,9 +111,8 @@
   tools.prepend(b);
  }
  if(typeof edLayout==='function'){const layout=edLayout;edLayout=function(){const r=layout.apply(this,arguments);mountStudio();return r}}
- document.addEventListener('change',e=>{
-  if(typeof page==='undefined'||page!=='Создать'||!(e.target instanceof HTMLInputElement)||e.target.type!=='file'||!/video/.test(e.target.accept||''))return;
-  const before=new Set(rxAssets);
-  setTimeout(()=>{const added=rxAssets.filter(a=>!before.has(a)&&a.kind==='video');if(added.length===1&&typeof edFilmParts==='function')openStudio(added[0])},400);
- },true);
+ document.addEventListener('reelx-files-added',()=>{
+  if(typeof page==='undefined'||page!=='Создать')return;
+  const last=rxAssets.filter(a=>a.kind==='video'&&a.origin==='local').at(-1);if(last&&!last._trimAsked&&typeof edFilmParts==='function'){last._trimAsked=true;openStudio(last)}
+ });
 })();
