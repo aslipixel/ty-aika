@@ -269,3 +269,4 @@ button,summary,select,a,label,input[type=checkbox],input[type=radio]{touch-actio
 .rxRecRow{display:flex;gap:8px;flex-wrap:wrap}
 .ed-window .rxRecRow button{flex:1;margin:0;min-height:46px;border-radius:13px;font-weight:700}
 .ed-window .rxRecRow button.rxRecOn{background:#FF375F;color:#fff}
+.ed-brand span{background:url(icon.svg?v=2) center/cover no-repeat!important;color:transparent!important;border-radius:10px}
