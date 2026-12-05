@@ -258,3 +258,5 @@ body[data-studio=true] main,body[data-studio=true] #view,body[data-studio=true] 
 .rxSplitMore{display:grid;gap:8px}
 .rxSplitNote{margin:0;font-size:13px;color:#A9B1D6;line-height:1.4}
 .ed-preview-tools #rxSplitQuick[aria-pressed=true]{background:linear-gradient(90deg,#8B7BFF,#3DD6F5);color:#0A0D24;border-color:transparent}
+/* Taps act on release and never double-tap-zoom; scrolling never presses a control. */
+button,summary,select,a,label,input[type=checkbox],input[type=radio]{touch-action:manipulation}
