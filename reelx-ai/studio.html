@@ -1,0 +1,311 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090e24"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><title>ReelX Studio · компактный редактор</title><style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#252450,#080d20 65%);color:white;font:16px system-ui;min-height:100vh}main{max-width:680px;margin:auto;padding:20px 14px 100px}h1{text-align:center;font-size:32px;margin:10px}h1 span{color:#7b8aff}h2{font-size:20px}button,input,select,textarea{font:inherit;color:white;border:1px solid #485380;border-radius:16px;background:#171e39;padding:12px}button{cursor:pointer}button.active,.primary{background:linear-gradient(110deg,#00baff,#5944f5,#df24ce);border:0}.hero{margin:22px auto;width: min(290px,85vw);aspect-ratio:1;border:5px solid transparent;border-radius:50%;background:linear-gradient(#11152e,#11152e) padding-box,conic-gradient(#ffbd00,#ff416a,#943cff,#00d9ff,#00df9a,#ffbd00) border-box;box-shadow:0 0 35px #6049ff55;display:grid;place-content:center;text-align:center;padding:20px}.hero b{font-size:25px}.hero i{font-size:48px;font-style:normal}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{text-align:left;min-height:85px;background:linear-gradient(135deg,#242d52,#11182e);box-shadow:inset 0 0 15px #6978ff22}.tile span{display:block;font-size:25px;margin-bottom:5px}.panel{padding:16px;border:1px solid #354367;background:#141b33;border-radius:20px;margin:12px 0}input,textarea,select{width:100%;margin:7px 0}nav{position:fixed;bottom:0;left:0;right:0;background:#11182ff5;display:flex;justify-content:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid #43517c}nav button{border:0;background:none;font-size:12px;padding:8px;flex:1;max-width:120px}nav span{display:block;font-size:23px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1}.primary{width:100%;margin:8px 0}small{color:#aab5d5}pre{white-space:pre-wrap;overflow-wrap:anywhere}video,img{max-width:100%;border-radius:12px}.media{display:grid;grid-template-columns:1fr 1fr;gap:8px}[hidden]{display:none!important}.rxAdvanced{margin:14px 0;padding:12px;border:1px solid #354367;border-radius:14px}.rxAdvanced summary{cursor:pointer;font-weight:600}.media a{color:#aabfff;display:block;font-size:12px}.media small{display:block;overflow-wrap:anywhere}nav button{max-width:180px}nav{z-index:10}#rxBrowseResults>div{min-width:0}#rxBrowseResults button{font-size:13px;padding:8px}#rxBrowseResults{max-height:490px;overflow:auto}#media>div{min-width:0}#media select,#media button{font-size:13px;padding:8px}
+.rxStep{padding:16px;border:1px solid #354367;background:#141b33;border-radius:20px;margin:12px 0}
+.rxStep h2,.rxStep h3{margin:0 0 12px}.rxStep>p{margin:8px 0}.rxStep textarea{display:block}
+.rxStep summary,.rxMore summary{cursor:pointer;padding:9px 0;font-weight:650;color:#dbe2ff}
+.rxStep details[open]>summary{margin-bottom:5px}.rxStep .rxAdvanced{margin:9px 0}.rxStep .rxAdvanced .rxAdvanced{margin:8px 0}
+.rxActions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.rxActions button{flex:1}
+.rxStep .rxSecondary{background:transparent;border:0;text-align:left;color:#c4caff;padding:10px 0}
+.rxStep #rxMediaPanel{margin:0;border:0;padding:0;background:transparent}.rxStep #rxSceneBox{margin:8px 0 12px}
+.rxQuick{margin-top:20px}.rxQuick .grid{margin:8px 0 12px}.rxMore{margin-top:10px}
+.rxExport{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rxExport select{padding-inline:8px;text-overflow:ellipsis}
+.rxStep #rxStatus:not(:empty),.rxStep #status:not(:empty){display:block;padding:8px 0}
+#rxStop:disabled,#rxProgress[value="0"]{display:none}nav button:focus-visible,summary:focus-visible{outline:2px solid #9faaff;outline-offset:3px}
+
+.rxGrade{border-top:1px solid #354367;margin:16px 0 10px;padding-top:14px;min-width:0}
+.rxGrade h3{margin:0 0 4px;font-size:17px}.rxGrade figcaption{color:#c3cae5;font-size:12px;padding:5px 0 2px}
+.rxGrade figure{margin:9px 0}.rxGradeScreen{width:100%;height:clamp(150px,49vw,250px);overflow:hidden;background:#0b0e1e;border-radius:12px}
+.rxGradeScreen img,.rxGradeScreen video{display:block;width:100%;height:100%;object-fit:contain;border-radius:0}
+.rxGradeStrip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:5px 3px 9px;overscroll-behavior-inline:contain}
+.rxGradeStrip button{flex:0 0 79px;display:grid;align-content:start;gap:5px;padding:4px 4px 6px;font-size:11px;line-height:1.2;white-space:normal;scroll-snap-align:start}
+.rxGradeStrip button[aria-pressed=true]{border:2px solid #aeb8ff;background:#303967;padding:3px 3px 5px}
+.rxGradeStrip img{display:block;width:100%;height:62px;object-fit:cover;border-radius:9px;background:#1a203a}
+.rxGradeAdjust label{display:block;font-size:14px;margin-top:8px}.rxGradeAdjust output{color:#d5ddff;float:right}
+.rxGradeAdjust input[type=range]{accent-color:#ada4ff;min-height:30px}
+#rxResetLook{background:transparent;font-size:13px;border-color:#485380}
+#rxGradeChoice{color:#edf0ff;font-size:13px;font-weight:650}
+
+.rxSync{min-inline-size:0;margin-top:12px;padding:12px;border:1px solid #354367;border-radius:12px}
+.rxSync legend{font-weight:650;padding:0 6px}.rxSync output{display:block;font-weight:650;color:#d9ddff;margin:8px 0}
+.rxSync input[type=range]{accent-color:#ada4ff;min-height:28px}.rxSync .rxActions button{min-width:72px;font-size:13px;padding:8px}
+.rxSync button:disabled{opacity:.48;cursor:default}
+:root{color-scheme:light;--surface:#fffdf9;--ink:#221c2e;--muted:#6e6479;--line:#e4dae8;--accent:#6635d5;--bright:#efdfff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:#f8f2f7;color:var(--ink);height:100%;font-family:system-ui,-apple-system,sans-serif}
+body[data-studio="true"]{overflow:hidden}
+main{width:100%;max-width:none;height:100dvh;padding:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+main>h1,#nav{display:none}#view{min-height:0;overflow:auto}body[data-studio="true"] #view{overflow:hidden}
+.ed-head{display:flex;align-items:center;gap:12px;padding:10px clamp(12px,4vw,36px);padding-top:max(10px,env(safe-area-inset-top));background:var(--surface);border-bottom:1px solid var(--line);z-index:5}
+.ed-brand{margin:0;display:flex;gap:9px;align-items:center;flex:1;font-size:20px;letter-spacing:-.7px;font-weight:840}
+.ed-brand span{color:white;background:var(--accent);border-radius:11px;width:33px;height:33px;display:grid;place-items:center;font-size:16px}
+.ed-head button,.ed-tools button,.ed-preview-tools button,.ed-close,.ed-dialog button{width:auto;margin:0}
+.ed-head .ed-go{min-height:42px;width:46px;color:var(--ink)}
+.ed-head .ed-export,.ed-shell button.primary,.ed-dialog button.primary{background:var(--accent);color:white;border-color:transparent;font-weight:740}
+.ed-head .ed-export{padding:10px 14px;min-height:42px}
+.ed-shell{height:100%;min-height:0;display:grid;grid-template: minmax(0,1fr) auto / minmax(320px,1fr) min(39vw,440px);gap:10px;max-width:1250px;margin:auto;padding:12px}
+.ed-stage{min-height:0;min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-content:stretch;gap:9px;padding:12px;border:1px solid #e8dbeb;border-radius:20px;background:radial-gradient(ellipse at 75% 4%,#eacffe 0,transparent 58%),radial-gradient(ellipse at 10% 100%,#ffdec6 0,transparent 57%),#f3e7f6}
+.ed-meta,.ed-preview-tools{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.ed-meta strong{font-size:11px;letter-spacing:.13em;text-transform:uppercase}.ed-tag{border-radius:100px;border:1px solid #e1cce8;background:#fff9fc;padding:4px 8px;font-size:11px;font-weight:750;white-space:nowrap}
+.ed-frame{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;min-width:0}
+.ed-frame canvas{display:block;width:100%;height:100%;object-fit:contain;min-height:0;max-height:100%;background:transparent}
+.ed-scene{position:relative;height:min(100%,640px);max-width:100%;width:auto;aspect-ratio:9/16;min-height:0;background:#17112c;border:1px solid #80619a;overflow:hidden;border-radius:16px;box-shadow:0 12px 30px #4e275449;display:grid;place-items:center}
+.ed-scene[data-wide=true]{height:min(100%,calc((100vw - 54px)*.5625));aspect-ratio:16/9}
+.ed-safe{border:1px dashed #fff9;position:absolute;inset:10% 14% 22% 7%;pointer-events:none;border-radius:5px}
+.ed-safe span{position:absolute;left:5px;bottom:5px;color:white;background:#21182caa;padding:2px 5px;border-radius:5px;font-size:9px}
+.ed-preview-tools button{min-height:38px;font-size:13px;padding:6px 11px}.ed-preview-tools small{color:#5d506a;line-height:1.2;font-size:11px}
+.ed-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:var(--surface);padding:6px;border:1px solid var(--line);border-radius:16px;grid-column:2;grid-row:1;align-self:start;z-index:1}
+.ed-tools button{min-width:0;min-height:54px;padding:4px 1px;border-color:transparent;background:transparent;font-size:12px;color:#433552;display:grid;justify-items:center;gap:3px;align-content:center;font-weight:700}
+.ed-tools button b{font-size:17px;font-weight:740;line-height:1}.ed-tools button[aria-expanded=true]{background:var(--bright);color:#4b25a1}
+.ed-inspect{margin-top:76px;grid-area:1/2;min-height:0;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:14px}
+.ed-pane-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.ed-pane-head h2{margin:0;font-size:19px;letter-spacing:-.4px}.ed-pane p{margin:8px 0}
+.ed-close{display:none}
+.ed-menu,.ed-dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:16px;width:min(460px,calc(100vw - 26px));max-height:calc(100dvh - 26px);overflow:auto;box-shadow:0 20px 70px #31234455}
+.ed-menu::backdrop,.ed-dialog::backdrop{background:#21173270}.ed-menu h2,.ed-dialog h2{margin:0;font-size:21px}.ed-menu button{display:block;width:100%;margin:7px 0}.ed-dialog video{max-height:32dvh}.ed-dl{display:block;padding:10px}
+.ed-shell button,.ed-shell select,.ed-shell input,.ed-shell textarea,.ed-dialog button,.ed-dialog select,.ed-dialog input,.ed-menu button,.ed-head button,#view>section button,#view>section input{border-color:var(--line);background-color:white;color:var(--ink)}
+.ed-shell textarea{font-size:16px;resize:vertical;min-height:114px}.ed-shell select,.ed-dialog select{font-size:16px}
+.ed-shell label,.ed-dialog label{color:var(--ink);font-weight:690}
+.ed-shell small,.ed-dialog small,.ed-outer small{color:var(--muted)}
+.ed-shell details,.ed-dialog details{border:1px solid var(--line);background:#fffafc;border-radius:12px;padding:7px 10px;margin:9px 0}.ed-shell summary,.ed-dialog summary{cursor:pointer;padding:7px 0;color:#4f356a;font-weight:730}
+.ed-shell #rxMediaPanel,.ed-shell .rxStep,.ed-outer .rxStep,.ed-outer .panel,.ed-shell .panel{border-color:var(--line);background:#fffafc;color:var(--ink)}
+.ed-shell .rxStep{margin:0;padding:0;border:0;background:transparent}.ed-shell #rxMediaPanel{margin:0;padding:0;border:0}
+.ed-shell .rxSecondary{color:#552aae}.ed-shell .rxActions button{width:auto}.ed-shell .rxSync{border-color:var(--line)}.ed-shell .rxSync input[type=range]{accent-color:var(--accent)}.ed-shell .rxSync output,.ed-shell #rxGradeChoice,.ed-shell .rxGradeAdjust output{color:#552aae}.ed-shell .rxGrade{border-color:var(--line)}
+.ed-shell .rxGradeStrip button[aria-pressed=true]{background:var(--bright);border-color:#9c65e5}
+.ed-shell .media{grid-template-columns:repeat(2,minmax(0,1fr))}.ed-shell .media>*{min-width:0}
+.ed-shell #rxGradePanel figure,.ed-shell #rxStylePreview,.ed-shell #rxStyleMovie,.ed-shell #rxFramePreview,.ed-shell #rxCanvas,.ed-shell #rxOwnBlock,.ed-shell #rxQuizPreview{display:none!important}
+.ed-shell button:focus-visible,.ed-head button:focus-visible,.ed-shell summary:focus-visible{outline:2px solid #7937dc;outline-offset:2px}
+.ed-outer{max-width:660px;margin:auto;padding:15px}.ed-outer h2{color:var(--ink)}.ed-outer input,.ed-outer select,.ed-outer textarea,.ed-outer button{background:white;color:var(--ink);border-color:var(--line)}.ed-outer small{color:var(--muted)}
+@media(max-width:720px){
+.ed-shell{grid-template:minmax(0,1fr) auto / minmax(0,1fr);gap:6px;padding:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.ed-stage{min-height:0;border-radius:16px;padding:8px;gap:6px}
+.ed-tools{grid-area:2/1;min-width:0;padding:4px}.ed-tools button{min-height:47px;font-size:11px}
+.ed-inspect{grid-area:1/1;align-self:end;margin-top:0;max-height:64%;overflow:auto;z-index:2;box-shadow:0 -7px 35px #4f2c5e33;padding:11px}
+.ed-close{display:block;font-size:13px;padding:6px 10px;min-height:36px}
+.ed-head{padding-bottom:7px;gap:8px}.ed-head .ed-go,.ed-head .ed-export{min-height:38px}
+.ed-preview-tools button{min-height:34px}.ed-preview-tools small{max-width:60%}
+}
+
+/* CapCut-style layout: a bare viewer above a compact time ruler and tool dock. */
+:root{color-scheme:dark;--surface:#18191c;--ink:#f4f4f6;--muted:#a9aab3;--line:#32343a;--accent:#70f3d9;--bright:#223d3a}
+html,body{background:#101113;color:var(--ink)}.ed-head{background:#151619}
+.ed-brand span{color:#102a25}.ed-head .ed-export,.ed-shell button.primary,.ed-dialog button.primary{color:#0d2520}
+.ed-shell{grid-template:minmax(0,1fr) auto / minmax(320px,1fr) min(39vw,440px)}
+.ed-stage{background:#09090b;border-color:#26282d;grid-area:1/1;border-radius:12px}
+.ed-scene{box-shadow:0 10px 24px #000b;border:1px solid #39333e;border-radius:5px}
+.ed-meta,.ed-preview-tools small{color:#c3c4cd}.ed-tag{background:#24252c;border-color:#3a3b43;color:white}
+.ed-tools button,.ed-preview-tools button,.ed-close{color:#e8e8ec}.ed-tools button[aria-expanded=true]{color:#87fbe6}
+.ed-inspect,.ed-tools,.ed-dialog,.ed-menu{background:#1b1c21;color:var(--ink)}
+.ed-shell button,.ed-shell select,.ed-shell input,.ed-shell textarea,.ed-dialog button,.ed-dialog select,.ed-dialog input,.ed-menu button,.ed-head button,#view>section button,#view>section input{background:#27282d;color:#f4f4f6}
+.ed-head .ed-export,.ed-shell button.primary,.ed-dialog button.primary{background:var(--accent);color:#08241d}
+.ed-shell details,.ed-dialog details,.ed-shell .rxStep,.ed-outer .rxStep,.ed-outer .panel,.ed-shell .panel{background:#202127;color:var(--ink)}
+.ed-shell summary,.ed-dialog summary,.ed-shell .rxSecondary,.ed-shell .rxSync output,.ed-shell #rxGradeChoice,.ed-shell .rxGradeAdjust output{color:#95f5e1}
+.ed-shell .rxGradeStrip button[aria-pressed=true]{background:#24413d;border-color:#74ebd5}.ed-outer input,.ed-outer select,.ed-outer textarea,.ed-outer button{background:#26282d;color:var(--ink)}
+.ed-timeline{grid-area:2/1;min-width:0;background:#17181b;border:1px solid var(--line);border-radius:11px;padding:5px 8px;display:grid;gap:4px}
+.ed-timeline-top{display:flex;align-items:center;gap:9px;min-width:0}
+.ed-timeline-top .ed-play{width:37px;min-width:37px;min-height:33px;padding:3px;margin:0;font-size:17px}
+.ed-clock{font:11px ui-monospace,monospace;white-space:nowrap;color:#c4c6cf}
+.ed-timeline-top .ed-scrub{padding:0;margin:0;min-width:35px;display:block;flex:1;accent-color:#70f3d9;border:0;min-height:27px}
+.ed-tracks{display:grid;grid-template-columns:1fr;gap:3px;position:relative}
+.ed-clip{height:15px;display:flex;align-items:center;padding:0 7px;font-size:9px;font-weight:720;color:#b9faeb;border-radius:3px;background:repeating-linear-gradient(90deg,#154843,#154843 26px,#194f49 26px,#194f49 52px)}
+.ed-cc{color:#fff3d4;background:#6c4a27}.ed-vox{color:#f3e7ff;background:#4f3d76}.ed-empty{opacity:.52}
+.ed-dialog #rxCanvas{max-height:22dvh!important}
+@media(max-width:720px){
+.ed-shell{grid-template:minmax(0,1fr) auto auto / minmax(0,1fr)}
+.ed-timeline{grid-area:2/1}.ed-tools{grid-area:3/1}.ed-stage{border-radius:8px}.ed-inspect{max-height:81%;box-shadow:0 -7px 30px #000a}
+}
+</style><main><h1>▷ ReelX <span>AI</span></h1><div id="view"></div></main><nav id="nav"></nav><script src="./editor.js?v=30"></script><script>
+for(const key of ['reelx-provider','reelx-personal','reelx-pixabay','reelx-owner']){try{const old=sessionStorage.getItem(key);if(old!==null&&localStorage.getItem(key)===null)localStorage.setItem(key,old);sessionStorage.removeItem(key)}catch(e){console.warn('ReelX: credential migration unavailable')}}
+const presets=['❓ Вопрос — ответ','5️⃣ 5 фактов','🔟 10 фактов','🏆 ТОП-5','🧠 Викторина','⚖️ Миф или правда','💡 А вы знали?','📖 История','📅 Этот день в истории — 3–5 фактов','🆚 Сравнение','🎯 Советы','📰 Новости','🎬 Свободный формат'];const topics=['Выберите тему','Страны и флаги','История','Космос','Авто','Строительство','Природа','Технологии','Путешествия','Своя тема'];let createState={topic:'Выберите тему',prompt:'',rxOwnText:'',background:'Видео',difficulty:'По нарастающей'},page='Главная',preset=presets[0],duration=30,projects=JSON.parse(localStorage.getItem('reelx-projects')||'[]'),draft='',rxOwnNarration=false,rxScriptRevision=0,ideas=[],cfg=JSON.parse(localStorage.getItem('reelx-config')||'{}');const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function go(p){if(p==='Пресеты')p='Главная';if(p==='Идеи')p='Создать';if(p===page)return;if(rxBusy){alert('Сначала завершите или остановите монтаж.');return}if($('draft')){draft=$('draft').value;for(const k of Object.keys(createState))if($(k))createState[k]=$(k).value;if($('preset'))preset=$('preset').value}rxLibraryClear();page=p;render()}function tiles(indices){return '<div class="grid">'+indices.map(i=>{const p=presets[i];return '<button class="tile" onclick="pick('+i+')"><span>'+p.split(' ')[0]+'</span>'+esc(p.substring(p.indexOf(' ')+1))+'</button>'}).join('')+'</div>'}function pick(i){preset=presets[i];go('Создать')}function render(){ $('nav').innerHTML=['Главная','Создать','Проекты','Настройки'].map((p,i)=>'<button onclick="go(\''+p+'\')" class="'+(p===page?'active':'')+'"><span>'+['⌂','＋','▣','⚙'][i]+'</span>'+p+'</button>').join('');let v=$('view');if(page==='Главная'){v.innerHTML='<div class="rxStep"><h2>Новый ролик</h2><p><small>Напишите сценарий, выберите оформление и скачайте видео.</small></p><button class="primary" onclick="go(\'Создать\')">Создать ролик</button></div><section class="rxQuick"><h2>Быстрый старт</h2>'+tiles([7,8,1,4])+'<details class="rxMore"><summary>Все остальные форматы</summary>'+tiles([0,2,3,5,6,9,10,11,12])+'</details></section>';return}if(page==='Настройки'){v.innerHTML='<h2>Настройки приложения</h2><div class="rxStep"><h3>Подключения</h3><label for="provider">ИИ для сценариев</label><select id="provider"><option value="deepseek">DeepSeek</option><option value="gemini">Gemini</option></select><label for="personalKey">Ключ для сценариев</label><input id="personalKey" type="password" autocomplete="off"><details class="rxAdvanced"><summary>Поиск фото и видео · Pixabay</summary><label for="pixabayKey">Ключ Pixabay</label><input id="pixabayKey" type="password" autocomplete="off"></details><details class="rxAdvanced"><summary>Голос · Gemini</summary><label for="geminiTtsKey">Отдельный ключ Gemini для озвучки</label><input id="geminiTtsKey" type="password" autocomplete="off"><small>Если поле пустое, ReelX использует ключ для сценариев, когда выбран Gemini.</small></details><details class="rxAdvanced"><summary>Доступ владельца</summary><label for="ownerToken">Код владельца</label><input id="ownerToken" type="password" autocomplete="off"></details><button id="connect" class="primary">Сохранить подключения</button><small id="connectionStatus" role="status"></small><details class="rxAdvanced"><summary>Данные на этом устройстве</summary><p><small>Ключи сохраняются в браузере на этом устройстве. Не сохраняйте их на общедоступном устройстве.</small></p><button id="forgetKeys" type="button">Удалить сохранённые ключи</button></details></div>'; $('provider').value=localStorage.getItem('reelx-provider')||cfg.provider||'deepseek';$('personalKey').value=localStorage.getItem('reelx-personal')||'';$('pixabayKey').value=localStorage.getItem('reelx-pixabay')||'';$('ownerToken').value=localStorage.getItem('reelx-owner')||'';$('geminiTtsKey').value=localStorage.getItem('reelx-gemini-tts')||'';$('connect').onclick=()=>{cfg.provider=$('provider').value;localStorage.setItem('reelx-provider',cfg.provider);localStorage.setItem('reelx-pixabay',$('pixabayKey').value.trim());localStorage.setItem('reelx-personal', $('personalKey').value.trim());localStorage.setItem('reelx-owner',$('ownerToken').value.trim());localStorage.setItem('reelx-gemini-tts',$('geminiTtsKey').value.trim());$('connectionStatus').textContent='Подключение сохранено на этом устройстве.'};$('forgetKeys').onclick=()=>{if(!confirm('Удалить все сохранённые ключи ReelX AI с этого устройства?'))return;for(const k of ['reelx-provider','reelx-personal','reelx-pixabay','reelx-owner']){localStorage.removeItem(k);sessionStorage.removeItem(k)}localStorage.removeItem('reelx-gemini-tts');cfg.provider='deepseek';$('provider').value='deepseek';for(const id of ['personalKey','pixabayKey','ownerToken','geminiTtsKey'])$(id).value='';$('connectionStatus').textContent='Ключи удалены.'};return}if(page==='Проекты'){v.innerHTML='<h2>Мои проекты</h2><h3>Готовые видео</h3><div id="rxLibrary"></div><label>Добавить ранее скачанное видео из файлов устройства<input type="file" accept="video/*" onchange="rxImportVideo(this)"></label><h3>Черновики сценариев</h3>'+projects.map((p,i)=>'<div class="panel"><b>'+esc(p.title)+'</b><pre>'+esc(p.text)+'</pre><button onclick="projects.splice('+i+',1);save();render()">Удалить</button></div>').join('');rxShowLibrary();return}v.innerHTML='<section class="rxStep" aria-labelledby="rxScriptTitle"><h2 id="rxScriptTitle">1. Сценарий</h2><label for="topic">Тема</label><select id="topic">'+topics.map(t=>'<option>'+t+'</option>').join('')+'</select><label for="prompt">Запрос для ИИ <small>(необязательно)</small></label><textarea id="prompt" rows="2" placeholder="Например: как хамелеон меняет цвет"></textarea><div id="rxOwnBlock" hidden><label for="rxOwnText">Мой текст для ролика</label><textarea id="rxOwnText" rows="5" placeholder="Вставь готовый текст, который должен быть в ролике"></textarea><small>ReelX использует этот текст без переписывания. Если поле пустое, сценарий создаётся по запросу.</small></div><label for="preset">Формат ролика</label><select id="preset">'+presets.map(p=>'<option '+(p===preset?'selected':'')+'>'+p+'</option>').join('')+'</select><label for="rxLength">Длительность</label><select id="rxLength" onchange="duration=Number(this.value)">'+[10,30,60,120,180,300,600].map(d=>'<option value="'+d+'" '+(d===duration?'selected':'')+'>'+(d>=180?d/60+' мин':d+' сек')+'</option>').join('')+'</select><div id="rxBackgroundField"><label>Фон</label><select id="background" onchange="rxBackgroundChanged()"><option>Видео</option><option>Фото</option><option>Фото и видео</option></select></div><div id="rxDifficulty"><label>Сложность викторины</label><select id="difficulty"><option>По нарастающей</option><option>Лёгкая</option><option>Средняя</option><option>Сложная</option></select></div><button class="primary" id="rxScriptMake" onclick="generate(false)">✦ Создать сценарий</button><button type="button" class="rxSecondary" onclick="generate(true)">💡 Подобрать идею</button><small id="status" role="status"></small><div id="results"></div><div id="rxQuizSlot"></div><label for="draft">Текст сценария</label><textarea id="draft" rows="5" placeholder="Здесь появится сценарий. Можно также вставить свой текст.">'+esc(draft)+'</textarea><div class="rxActions"><button onclick="draft=$(\'draft\').value;projects.push({title:$(\'prompt\').value||$(\'topic\').value,text:draft});save();go(\'Проекты\')">Сохранить черновик</button><button onclick="navigator.clipboard.writeText($(\'draft\').value)">Копировать</button></div></section><div class="panel" id="rxMediaPanel"><label for="rxUploadMedia">Загрузить свои фото или видео</label><input id="rxUploadMedia" type="file" accept="image/*,video/*" multiple onchange="preview(this.files)"><details class="rxAdvanced"><summary>Поиск в Pixabay</summary><input id="rxBrowseQuery" placeholder="Например: moon full view"><select id="rxBrowseKind"><option value="all">Фото и видео</option><option value="image">Только фотографии</option><option value="video">Только видео</option></select><button type="button" class="primary" id="rxBrowseSearch">Найти материалы</button><small id="rxBrowseStatus" role="status">Для видео сначала показываются варианты, которых хватает по длине.</small><div class="media" id="rxBrowseResults"></div></details><h3>Выбранные материалы</h3><div class="media" id="media"></div></div>';for(const [k,v] of Object.entries(createState))if($(k))$(k).value=v;rxPanel();rxSimplifyLayout();rxOwnTextInit()}function save(){localStorage.setItem('reelx-projects',JSON.stringify(projects))}function preview(files){let added=0;for(const f of files){const kind=f.type.startsWith('video/')?'video':f.type.startsWith('image/')?'image':'';if(!kind||!rxAllowedKind(kind,$('background').value))continue;const src=URL.createObjectURL(f);rxURLs.push(src);rxAdd(src,kind,f.name,'local');added++}if(!added)$('status').textContent='Выберите файлы подходящего типа фона.'}function rxOwnTextInit(){
+ const topic=$('topic'),input=$('rxOwnText'),box=$('rxOwnBlock'),make=$('rxScriptMake');
+ const sync=()=>{box.hidden=topic.value!=='Своя тема';make.textContent=!box.hidden&&input.value.trim()?'Использовать мой текст':'✦ Создать сценарий'};
+ topic.addEventListener('change',sync);input.addEventListener('input',sync);sync();
+}
+function rxApplyOwnText(text){
+ if(rxBusy)return;
+ if($('rxMode').value==='quiz'){$('preset').value=presets[presets.length-1];preset=$('preset').value;$('preset').dispatchEvent(new Event('change'))}
+ if(!rxOwnNarration||$('draft').value!==text){rxMediaRevision++;rxScenes=[];rxSceneTopic='';rxSceneList();rxSpeech=null;const player=$('rxSpeechPlayer');if(rxSpeechUrl){URL.revokeObjectURL(rxSpeechUrl);rxSpeechUrl=null}player.removeAttribute('src');player.style.display='none';$('rxSpeechStatus').textContent=''}
+ rxOwnNarration=true;draft=text;$('draft').value=text;$('rxText').value='';$('rxSpeechText').value='';$('results').replaceChildren();$('status').textContent='Твой текст принят без изменений. Можно подобрать фон или перейти к экспорту.';
+}
+async function generate(wantIdeas=false){
+ if(rxBusy)return;
+ const revision=++rxScriptRevision;
+ const own=$('topic').value==='Своя тема'&&$('rxOwnText').value.trim();
+ if(!wantIdeas&&own){rxApplyOwnText($('rxOwnText').value);return}
+if(!wantIdeas&&(!$('prompt').value.trim()&&['Выберите тему','Своя тема'].includes($('topic').value))){$('status').textContent='Выберите тему или введите свой запрос.';return}const seconds=duration,screen=page,topic=$('prompt').value.trim()||$('topic').value,format=$('preset').value,status=$('status'),result=$('results'),draftField=$('draft');if(!wantIdeas&&screen==='Создать'&&$('rxMode')?.value==='quiz'){status.textContent='Создаём викторину по выбранной теме…';const ok=await rxQuizGenerate();if(status.isConnected)status.textContent=ok?'Вопросы готовы. Перейдите к монтажу.':'Не удалось создать вопросы. Проверьте раздел монтажа.';return}
+const range=rxWordRange(seconds),valid=()=>status.isConnected&&duration===seconds&&page===screen&&revision===rxScriptRevision,provider=localStorage.getItem('reelx-provider')||cfg.provider||'deepseek';const base={provider,preset:format,duration:seconds,background:$('background').value,difficulty:$('difficulty').value};const quiz=/викторина|вопрос|флаг/i.test(format);const brief=quiz?'Ролик '+seconds+' секунд, оставь время на таймер и раскрытие ответов. Короткие вопросы и варианты.':rxDurationBrief(seconds);
+try{status.textContent='Генерация на '+seconds+' сек…';result.replaceChildren();
+if(wantIdeas){const instruction='Предложи идеи по теме '+JSON.stringify(topic)+'. '+brief+' Для каждой идеи дай короткое название и полный готовый текст, а не только описание идеи. Верни идеи в формате ответа API с title и text.';const data=await rxApi({...base,action:'ideas',topic:instruction});if(!valid())return;const ideas=Array.isArray(data.ideas)?data.ideas:[];if(!ideas.length)throw Error('Сервис не вернул список идей. Повторите запрос.');for(const entry of ideas){const title=typeof entry==='string'?entry:entry.title;if(typeof title!=='string'||!title.trim())continue;const item=document.createElement('div');item.className='panel';const head=document.createElement('b');head.textContent=title;const initial=typeof entry==='object'?rxCleanNarration(entry.text||''):'';const description=document.createElement('p');description.textContent=initial||'Полный рассказ будет подготовлен при выборе.';const meta=document.createElement('small');const count=rxWordCount(initial);meta.textContent=seconds+' сек · '+(initial?count+' слов':'готовый рассказ по запросу');const btn=document.createElement('button');btn.className='primary';btn.textContent='Выбрать идею · '+seconds+' сек';btn.onclick=async()=>{if(!valid())return;btn.disabled=true;try{let text=initial;if(!quiz&&(count<range.min||count>range.max)){status.textContent='Подготавливаем рассказ на '+seconds+' сек…';text=await rxGenerateNarration(title,brief,base,range)}else if(quiz&&!text){const d=await rxApi({...base,action:'script',topic:title+'. '+brief});text=d.text||''}if(!valid())return;rxOwnNarration=false;draftField.value=text;draft=text;$('prompt').value=title;description.textContent=text;meta.textContent=seconds+' сек · '+rxWordCount(text)+' слов';status.textContent='Идея выбрана. Можно скопировать рассказ или перейти к созданию.';const next=document.createElement('button');next.textContent='Подготовить монтаж';next.onclick=async()=>{if(quiz){$('prompt').dispatchEvent(new Event('input'));await rxQuizGenerate()}else{await rxPrepareScenes()}$('rxEditor')?.scrollIntoView({block:'start',behavior:'smooth'})};if(!item.querySelector('[data-next]')){next.dataset.next='1';item.append(next)}}catch(e){if(valid())status.textContent='Ошибка: '+e.message}finally{btn.disabled=false}};item.append(head,description,meta,btn);result.append(item)}status.textContent='Идеи готовы. Выберите рассказ на '+seconds+' сек.';return}
+const text=await rxGenerateNarration(topic,brief,base,range);if(!valid())return;rxOwnNarration=false;draftField.value=text;draft=text;if($('rxText'))$('rxText').value=text;if($('rxSpeechText'))$('rxSpeechText').value=text;status.textContent='Рассказ: '+rxWordCount(text)+' слов / '+seconds+' сек.';if(screen==='Создать'&&$('rxMode')?.value==='standard'){await rxPrepareScenes();if(valid())status.textContent='Рассказ готов. Проверьте сцены в разделе монтажа.'}
+}catch(e){if(valid())status.textContent='Ошибка: '+e.message}}
+async function rxGenerateNarration(topic,brief,base,range){let best='',score=Infinity,lastError=null,received=false;const facts=/\b(5|10)\s*факт/i.exec(base.preset||''),count=facts?Number(facts[1]):0;for(let attempt=0;attempt<3;attempt++){try{const instruction='Тема: '+topic+'. '+brief+(count?' Дай ровно '+count+' отдельных коротких фактов. Каждый факт отдельной строкой, без заголовков и указаний монтажа.':'')+(attempt?' Верни только произносимый текст, без таблиц, сцен и таймкодов. '+(best?' Уточни объём текста: '+best:''):'');const d=await rxApi({...base,action:'script',topic:instruction});received=true;const t=rxCleanNarration(d.text||d.script||d.narration||d.facts||d.content||''),n=rxWordCount(t);if(n&&Math.abs(n-range.target)<score){best=t;score=Math.abs(n-range.target)}if(n>=range.min&&n<=range.max&&(!count||t.split(/\n+/).length===count))return t;if(count&&t.split(/\n+/).length===count&&n<=range.max)return t}catch(e){lastError=e;if(!received&&!best)throw e}}if(best)return count?best:rxFitNarration(best,range.max);if(!received&&lastError)throw lastError;throw Error('ИИ ответил, но в ответе нет текста диктора. Попробуйте повторить генерацию или сменить формат.')}
+async function searchMedia(){const revision=++rxMediaRevision,bg=$('background').value,topic=rxCurrentTopic(),status=$('status');try{status.textContent='Поиск материалов…';const goal=await rxBackgroundGoal();let items=[];for(const kind of rxSearchKinds(bg,'video')){const data=await rxApi({action:'media',topic,kind},true);const hit=(data.media||[]).filter(a=>a.kind===kind&&a.url);items.push(...(kind==='video'?rxRankMedia(await rxMediaWithLengths(hit,goal.total),topic,kind,new Set(),'wide',goal.total):hit))}if(!status.isConnected||revision!==rxMediaRevision||bg!==$('background').value||topic!==rxCurrentTopic())return;rxScenes=[];rxSceneTopic='';rxAssets=rxAssets.filter(a=>a.origin==='local');for(const item of items){if(!rxAssets.some(a=>a.src===item.url))rxAssets.push({src:item.url,kind:item.kind,name:'Pixabay · '+item.author,author:item.author,page:item.page,origin:'search',selected:true,duration:item.duration||0})}rxList();rxSceneList();rxMediaPreview();status.textContent=items.length?'Найдено материалов: '+items.length:'Нет материалов выбранного типа. Попробуйте другую тему или смешанный фон.'}catch(error){if(status.isConnected)status.textContent=error.message}}let edTime=0,edPlayback=0,edAudio=null,edAudioUrl='',edAudioLength=0,edCached=null,edScrubbing=false;
+let edActive=matchMedia('(max-width:720px)').matches?'':'text',edTimer=0,edRevision=0,edGuides=false;
+const edPreviousRender=render;
+const edNode=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label)e.textContent=label;return e};
+function edBtn(label,cls,fn){const b=edNode('button',cls,label);b.type='button';b.onclick=fn;return b}
+function edDetails(label,...children){const d=edNode('details');d.append(edNode('summary','',label),...children.filter(Boolean));return d}
+function edShow(d){if(!d.open)d.showModal()}
+function edHeader(){
+ const header=edNode('header','ed-head'),brand=edNode('div','ed-brand'),menu=edNode('dialog','ed-menu'),back=edBtn('←','ed-go',()=>go('Создать'));
+ back.setAttribute('aria-label','Вернуться к монтажу');brand.append(edNode('span','','▶'),document.createTextNode('ReelX Studio'));
+ menu.append(edNode('h2','','Меню'),edBtn('Мои проекты','',()=>{menu.close();go('Проекты')}),edBtn('Подключения','',()=>{menu.close();go('Настройки')}),edBtn('Открыть обычный ReelX','',()=>location.assign('./')),edBtn('Закрыть','',()=>menu.close()));
+ const more=edBtn('•••','ed-go',()=>edShow(menu));more.setAttribute('aria-label','Меню');
+ const exportBtn=edBtn('Экспорт','ed-export',()=>edShow($('edExportDialog')));
+ header.append(...(page==='Создать'?[]:[back]),brand,more,menu);if(page==='Создать')header.append(exportBtn);
+ document.querySelector('.ed-head')?.remove();document.querySelector('main').prepend(header);
+}
+function edLayout(){
+ const v=$('view'),script=$('rxScriptTitle').parentElement,editor=$('rxEditor'),exp=$('rxExportTitle').parentElement,voice=$('rxVoiceSource').closest('details'),media=$('rxMaterialsStep'),format=$('rxFormat'),voicePane=$('rxSpeechText'),frame=$('rxFrameField'),draftField=$('draft');
+ const shell=edNode('div','ed-shell'),stage=edNode('section','ed-stage'),meta=edNode('div','ed-meta'),viewport=edNode('div','ed-frame'),scene=edNode('div','ed-scene'),safe=edNode('div','ed-safe'),canvas=edNode('canvas'),foot=edNode('div','ed-preview-tools'),controls=edNode('div','ed-tools'),inspector=edNode('section','ed-inspect'),dialog=edNode('dialog','ed-dialog');
+ meta.append(edNode('strong','','Кадр и титры'),edNode('span','ed-tag','9:16'));meta.lastChild.id='edRatio';
+ canvas.id='edCanvas';canvas.setAttribute('aria-label','Предпросмотр кадра и титров');safe.id='edSafe';safe.hidden=!edGuides;safe.append(edNode('span','','Зона для титров'));
+ scene.append(canvas,safe);viewport.append(scene);
+ const msg=edNode('small','','');msg.id='edPreviewStatus';const guides=edBtn('Зона титров','',()=>{edGuides=!edGuides;safe.hidden=!edGuides;guides.setAttribute('aria-pressed',String(edGuides))});guides.setAttribute('aria-pressed',String(edGuides));foot.append(msg,guides);stage.append(meta,viewport,foot);
+ const items=[['text','Текст','T'],['media','Фон','▧'],['voice','Голос','◉'],['style','Стиль','✦']];
+ const panels={};for(const [id,title,icon] of items){
+  const pane=edNode('div','ed-pane');pane.id='ed-'+id;const head=edNode('div','ed-pane-head'),close=edBtn('Закрыть','ed-close',()=>{activate('');$('edTab-'+id).focus()});
+  head.append(edNode('h2','',title),close);pane.append(head);inspector.append(pane);panels[id]=pane;
+  const tab=edBtn('','',()=>activate(edActive===id&&matchMedia('(max-width:720px)').matches?'':id));tab.id='edTab-'+id;tab.append(edNode('b','',icon),document.createTextNode(title));tab.firstElementChild.setAttribute('aria-hidden','true');tab.setAttribute('aria-controls',pane.id);controls.append(tab);
+ }
+ function activate(id){if(id)edActive=id;else edActive='';for(const [k] of items){panels[k].hidden=k!==id;$('edTab-'+k)?.setAttribute('aria-expanded',String(k===id))}inspector.hidden=!id;inspector.scrollTop=0;edSchedule()}
+ const move=(host,...nodes)=>host.append(...nodes.filter(Boolean));
+ const draftLabel=v.querySelector('label[for="draft"]');draftLabel.textContent='Мой текст';draftField.placeholder='Вставь или напиши свой текст для ролика';
+ const scriptCopy=script.querySelector('.rxActions');const saveBtn=scriptCopy.firstElementChild;
+ saveBtn.onclick=()=>{if(!draftField.value.trim()){$('status').textContent='Сначала напишите текст.';return}draft=draftField.value;projects.push({title:$('prompt').value||($('topic').value==='Выберите тему'?'Мой ролик':$('topic').value),text:draft});save();$('status').textContent='Текст сохранён в «Мои проекты».'};
+ draftField.addEventListener('input',()=>{
+  if(rxBusy)return;
+  rxScriptRevision++;const t=draftField.value;
+  if($('rxMode').value==='quiz'&&t.trim()){$('preset').value=presets.at(-1);$('preset').dispatchEvent(new Event('change'));draftField.value=t}
+  const keep=$('topic').value;if(draft!==t){rxOwnNarration=false;if(rxIsTts($('rxVoiceSource').value))edSetAudio(null)}rxApplyOwnText(t);$('topic').value=keep;$('status').textContent='';edSchedule();
+ });
+ const ai=edDetails('Создать текст с ИИ');
+ for(const id of ['topic','prompt','preset','rxLength'])move(ai,v.querySelector('label[for="'+id+'"]'),$(id));
+ // Quiz format also uses the same controls and renders in the single workspace.
+ move(ai,$('rxDifficulty'),$('rxScriptMake'),script.querySelector('.rxSecondary'),$('results'));
+ $('rxQuizPlay').onclick=()=>edToggle(true);
+ move(panels.text,draftLabel,draftField,scriptCopy,$('status'),ai,$('rxQuizSlot'));
+ const file=$('rxUploadMedia');const fLabel=v.querySelector('label[for="rxUploadMedia"]');fLabel.textContent='Мой фон · фото или видео';
+ $('rxAutoScenes').textContent='Подобрать фон по сценам';
+ const canvasFit=frame;frame.firstChild.textContent='Кадрирование';
+ move(panels.media,$('rxMediaPanel'),edDetails('Готовые фоны и кадрирование',canvasFit,$('rxBackgroundField'),$('rxSceneBox')?.querySelector('#rxShot')?.previousElementSibling,$('rxShot'),$('rxStyleBg')?.previousElementSibling,$('rxStyleBg'),$('rxStyleFind'),$('rxStyleFile')), $('rxSceneBox'),$('rxList'),$('rxMediaHint'));
+ // One frame selector and one asset list. The legacy second gallery only draws thumbnails.
+ voice.querySelector('summary').remove();const voiceLabel=voicePane.previousElementSibling;
+ const customVoice=edDetails('Отдельный текст для голоса',voicePane);
+ if(voiceLabel?.id==='rxTtsLabel')voiceLabel.hidden=true;
+ $('rxTtsBox').append(customVoice);move(panels.voice,...Array.from(voice.children));
+ const music=$('rxMusic'),volume=$('rxVolume');const musicLabel=music.previousElementSibling,volumeLabel=volume.previousElementSibling;
+ move(panels.voice,edDetails('Фоновая музыка',musicLabel,music,volumeLabel,volume));
+ const styleHost=$('rxStylePanel'),styleManual=styleHost.querySelector('details');
+ const motion=$('rxMotion'),trans=$('rxTransition');const motionLabel=motion.previousElementSibling,transLabel=trans.previousElementSibling;
+ move(panels.style,$('rxGradePanel'),styleHost,edDetails('Движение и переходы',motionLabel,motion,transLabel,trans));
+ if(styleManual)styleManual.querySelector('summary').textContent='Цвет титров и другие настройки';
+ // Essentials are shown in the modal; the preview remains in place on the main screen.
+ const qLabel=$('rxQuality').previousElementSibling;qLabel.append($('rxQuality'));
+ const dlgTitle=edNode('div','ed-pane-head');dlgTitle.append(edNode('h2','','Экспорт ролика'),edBtn('Закрыть','',()=>{if(!rxBusy)dialog.close()}));
+ dialog.id='edExportDialog';dialog.append(dlgTitle,$('rxAspect').parentElement,$('rxQuality').parentElement,format.parentElement,$('rxCreate'),$('rxStop'),$('rxProgress'),$('rxStatus'),$('rxCanvas'),$('rxOutput'),$('rxDownload'),edDetails('Проверка производительности',$('rxBenchmark'),$('rxBenchmarkResult')));
+ dialog.addEventListener('cancel',e=>{if(rxBusy)e.preventDefault()});
+ const stash=edNode('div');stash.hidden=true;move(stash,script,editor,exp);
+ v.replaceChildren(shell,dialog,stash);shell.append(stage,controls,inspector);
+ $('rxCreate').textContent='Создать файл';$('rxDownload').classList.add('ed-dl');
+ $('rxCreate').addEventListener('click',()=>{if($('rxMode').value==='standard'&&!rxAssets.some(a=>a.selected&&rxAllowedKind(a.kind,$('background').value))&&rxStyle.bg==='none')activate('media');const s=$('rxVoiceSource').value;if(s==='upload'&&!$('rxVoice').files.length||rxIsTts(s)&&!rxSpeech)activate('voice')});
+ // Existing editor functions still use their original elements and IDs.
+ activate(edActive);
+ if(!draftField.value.trim()&&preset===presets[0]){$('preset').value=presets.at(-1);preset=$('preset').value;$('preset').dispatchEvent(new Event('change'))}
+ if(rxStyle.bg==='none'&&!rxAssets.some(a=>a.selected)){$('rxStyleBg').value='animated';rxStyle.bg='animated';}
+ const timeline=edTimeline();stage.after(timeline);
+ $('rxVoice').addEventListener('change',()=>edSetAudio($('rxVoice').files[0]));if($('rxVoice').files[0])edSetAudio($('rxVoice').files[0]);
+ $('rxVoiceSource').addEventListener('change',()=>edSetAudio($('rxVoiceSource').value==='upload'?$('rxVoice').files[0]:null));
+ $('rxSpeechPlayer').addEventListener('loadedmetadata',()=>{if(rxIsTts($('rxVoiceSource').value)&&rxSpeech)edSetAudio(rxSpeech)});
+ $('rxCreate').addEventListener('click',()=>edPause(),{capture:true});
+ const watched=new Set(['rxStylePick','rxStyleBg','rxStyleColor','rxStyleOpacity','rxStyleLayout','rxEffect','rxBrightness','rxContrast','rxSaturation','rxFraming','rxCaptions','rxAspect','rxMode','preset','background','rxUploadMedia','rxStyleFile','topic']);
+ v.addEventListener('input',edInput);v.addEventListener('change',edInput);
+ function edInput(e){if(watched.has(e.target.id)||e.target.closest('#rxQuizFields,#rxList'))edSchedule()}
+ const observe=new MutationObserver(edSchedule);
+ for(const id of ['rxList','media','rxSceneList','rxStyleStatus','status','rxQuizFields'])if($(id))observe.observe($(id),{childList:true,subtree:true,characterData:true});
+ edSchedule();
+}
+function edDuration(){return Math.max(.1,edAudioLength||Math.max(duration, $('rxMode')?.value==='quiz'?0:rxReadingSeconds(rxNarrationText()))||30)}
+function edClock(t){let n=Math.floor(Math.max(t,0));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function edClockUpdate(){
+ const slider=$('edScrub');if(!slider)return;
+ const length=edDuration();slider.max=String(length);slider.value=String(Math.min(edTime,length));
+ $('edClock').textContent=edClock(edTime)+' / '+edClock(length);
+ $('edVoiceTrack').classList.toggle('ed-empty',!edAudio);
+ $('edTextTrack').classList.toggle('ed-empty',!$('draft').value.trim());
+}
+function edTimeline(){
+ const tl=edNode('section','ed-timeline');tl.setAttribute('aria-label','Монтажная шкала');
+ const top=edNode('div','ed-timeline-top'),play=edBtn('▶','ed-play',()=>edToggle());play.id='edPlay';play.setAttribute('aria-label','Воспроизвести');
+ const clock=edNode('output','ed-clock','00:00 / 00:30');clock.id='edClock';const scrub=edNode('input','ed-scrub');scrub.type='range';scrub.min='0';scrub.max='30';scrub.step='.05';scrub.value='0';scrub.id='edScrub';scrub.setAttribute('aria-label','Позиция на монтажной шкале');
+ scrub.addEventListener('input',()=>{edPause();edTime=Number(scrub.value);if(edAudio&&Number.isFinite(edAudio.duration))edAudio.currentTime=Math.min(edTime,edAudio.duration);edClockUpdate();edSchedule()});
+ top.append(play,clock,scrub);
+ const tracks=edNode('div','ed-tracks'),clip=edNode('div','ed-clip','Видео'),text=edNode('div','ed-clip ed-cc','Титры'),voice=edNode('div','ed-clip ed-vox','Голос');
+ text.id='edTextTrack';voice.id='edVoiceTrack';tracks.append(clip,text,voice);tl.append(top,tracks);return tl;
+}
+function edPause(){
+ if(edPlayback)cancelAnimationFrame(edPlayback);edPlayback=0;edAudio?.pause();
+ if($('edPlay')){$('edPlay').textContent='▶';$('edPlay').setAttribute('aria-label','Воспроизвести')}
+}
+function edSetAudio(file){
+ edPause();if(edAudioUrl)URL.revokeObjectURL(edAudioUrl);edAudioUrl='';edAudio=null;edAudioLength=0;
+ if(file){edAudioUrl=URL.createObjectURL(file);const a=new Audio(edAudioUrl);edAudio=a;a.preload='metadata';a.onloadedmetadata=()=>{if(edAudio===a){edAudioLength=Number.isFinite(a.duration)?a.duration:0;edClockUpdate()}}}
+ edClockUpdate();
+}
+function edToggle(restart=false){
+ if(rxBusy||!$('edPlay'))return;
+ if(edPlayback&&!restart){edPause();return}
+ edPause();if(restart||edTime>=edDuration()-.08)edTime=0;
+ if(edAudio){if(Number.isFinite(edAudio.duration))edAudio.currentTime=Math.min(edTime,edAudio.duration);edAudio.play().catch(()=>{});}
+ const start=performance.now()-edTime*1000;$('edPlay').textContent='Ⅱ';$('edPlay').setAttribute('aria-label','Пауза');
+ let painted=0;function tick(now){
+  if(!$('edPlay')||rxBusy){edPause();return}
+  edTime=Math.min(edDuration(),Math.max(0,(now-start)/1000));
+  if(now-painted>60){painted=now;edClockUpdate();if(!edScrubbing){edScrubbing=true;edPaint(edRevision).finally(()=>{edScrubbing=false})}}
+  if(edTime>=edDuration()){edPause();edClockUpdate();edSchedule();return}
+  edPlayback=requestAnimationFrame(tick);
+ }
+ edPlayback=requestAnimationFrame(tick);
+}
+function edMedia(src,loader){
+ if(edCached?.src===src)return edCached.job;
+ edDropMedia();const entry={src,job:null};edCached=entry;
+ entry.job=loader().then(e=>{entry.el=e;return e},e=>{if(edCached===entry)edCached=null;throw e});return entry.job;
+}
+function edDropMedia(){const clip=edCached?.el;if(clip?.tagName==='VIDEO'){clip.pause();clip.removeAttribute('src');clip.load()}edCached=null}
+function edSeek(video,t){
+ if(video?.tagName!=='VIDEO'||!Number.isFinite(video.duration)||video.duration<=0)return;
+ const when=Math.min(Math.max(0,video.duration-.045),t%video.duration);
+ if(!video.seeking&&Math.abs(video.currentTime-when)>.08)video.currentTime=when;
+ if(!edPlayback&&video.seeking)return new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;video.removeEventListener('seeked',finish);resolve()};video.addEventListener('seeked',finish,{once:true});setTimeout(finish,260)});
+}
+function edSchedule(){clearTimeout(edTimer);edRevision++;edTimer=setTimeout(()=>edPaint(edRevision),105)}
+async function edPaint(rev){
+ const canvas=$('edCanvas'),status=$('edPreviewStatus');if(!canvas||!canvas.isConnected||rxBusy)return;
+ let media,styleVideo;
+ try{
+  const wide=$('rxAspect').value==='horizontal',w=wide?640:360,h=wide?360:640,quiz=$('rxMode').value==='quiz';
+  const all=quiz?[]:rxAssets.filter(a=>a.selected&&rxAllowedKind(a.kind,$('background').value));
+  const t=Math.min(edTime,edDuration()-.04),slot=all.length?Math.min(all.length-1,Math.floor(t/edDuration()*all.length)):0,asset=all[slot];
+  const clipTime=Math.max(0,t-slot*(edDuration()/Math.max(1,all.length)));edClockUpdate();
+  canvas.parentElement.dataset.wide=String(wide);$('edRatio').textContent=wide?'16:9':'9:16';
+  if(asset){media=await edMedia(asset.src,()=>rxLoad(asset));await edSeek(media,clipTime)}
+  if(!asset&&rxStyle.bg!=='none'&&rxStyle.bg!=='animated'){styleVideo=await edMedia('style:'+rxStyle.bg+':'+rxStyleURL,rxStyleLoadVideo);await edSeek(styleVideo,t)}
+  if(rev!==edRevision||!canvas.isConnected||rxBusy)return;
+  if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;
+  const ctx=canvas.getContext('2d',{alpha:false}),mode=asset?rxAssetFraming(asset,$('rxFraming').value,wide):'contain';
+  const q=quiz?rxQuizRead():[];
+  if(q.length&&q[0].options?.length)rxQuizFrame(ctx,w,h,q,t,edDuration(),null,styleVideo);
+  else{
+   rxGradeScene(ctx,w,h,t,styleVideo,media,1,mode,asset?.filter||$('rxEffect').value);
+   const entered=rxNarrationText(),chunks=rxChunks(entered),shift=edAudio?Number($('rxCaptionDelay').value):0;
+   if($('rxCaptions').checked&&!quiz&&t-shift>=0)rxCaption(ctx,(chunks.length?rxCaptionAt(chunks,Math.max(0,t-shift),edDuration()):'Здесь появится текст ролика'),w,h);
+  }
+  status.textContent=asset?'Кадр · '+(mode==='cover'?'во весь экран':mode==='contain'?'целиком':'автокадр'):$('draft').value.trim()?'Предпросмотр ролика':'Образец · добавьте свой текст';
+ }catch(e){if(rev===edRevision&&canvas.isConnected)status.textContent='Кадр не открылся. Попробуйте выбрать другой фон.'}
+
+}
+render=function(){
+ edRevision++;clearTimeout(edTimer);edPause();edDropMedia();edSetAudio(null);edTime=0;document.body.dataset.studio=String(page==='Создать');$('view').classList.toggle('ed-outer',page!=='Создать');
+ edPreviousRender();edHeader();if(page==='Создать')edLayout();
+};
+page='Создать';preset=presets.at(-1);render();
+</script></html>
