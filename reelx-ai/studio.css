@@ -230,3 +230,22 @@ body[data-studio=true] .ed-shell{padding-bottom:calc(84px + env(safe-area-inset-
 .ed-window input[type=range],.ed-shell input[type=range]{accent-color:#0A84FF}
 .ed-window .rxSync output,.ed-window #rxGradeChoice,.ed-window .rxGradeAdjust output,.ed-window summary{color:#64B5FF}
 .ed-window .rxSync{border-color:#38383A}
+/* Midnight navy palette over the iOS studio layout. */
+:root{--surface:#141838;--ink:#F2F4FF;--muted:#A9B1D6;--line:rgba(255,255,255,.14);--accent:#8B7BFF;--bright:#24206B}
+html,body{background:#0A0D24}.ed-head{background:#11153A}
+.ed-inspect,.ed-dialog,.ed-menu,.ed-window{background:#141838;color:var(--ink)}
+.ed-shell button,.ed-shell select,.ed-shell input,.ed-shell textarea,.ed-dialog button,.ed-dialog select,.ed-dialog input,.ed-menu button,.ed-head button,.ed-window button,.ed-window select,.ed-window input,.ed-window textarea{background:#1E2350;color:#F2F4FF;border-color:rgba(255,255,255,.14)}
+.ed-shell details,.ed-dialog details,.ed-window details{background:#191E46;border-color:rgba(255,255,255,.12)}
+.ed-head .ed-export,.ed-shell button.primary,.ed-dialog button.primary,.ed-window button.primary,.ed-auto .ed-auto-make{background:linear-gradient(90deg,#8B7BFF,#3DD6F5);color:#0A0D24;border-color:transparent}
+.ed-brand span{background:linear-gradient(135deg,#8B7BFF,#3DD6F5);color:#0A0D24}
+.ed-timeline,.ed-stage{background:#0E1230;border-color:rgba(255,255,255,.1)}
+.ed-dock{background:rgba(17,21,58,.96);border-top-color:rgba(255,255,255,.14)}
+.ed-dock button,.ed-shell .ed-dock button{color:#A9B1D6}
+.ed-dock button[aria-pressed=true],.ed-shell .ed-dock button[aria-pressed=true]{color:#3DD6F5;background:rgba(139,123,255,.18)}
+.ed-window input[type=range],.ed-shell input[type=range],.ed-timeline-top .ed-scrub,.ed-shell input[type=checkbox],.ed-window input[type=checkbox]{accent-color:#8B7BFF}
+.ed-window .rxSync output,.ed-window #rxGradeChoice,.ed-window .rxGradeAdjust output,.ed-window summary,.ed-clip-tools .ed-clip-close,.ed-window .ed-option[aria-pressed=true]{color:#3DD6F5}
+.ed-window .ed-option[aria-pressed=true]{border-color:#8B7BFF}
+.ed-frame .ed-empty-add::before{color:#3DD6F5}
+.ed-clip{color:#E3E0FF;background:repeating-linear-gradient(90deg,#2A2470,#2A2470 26px,#332C85 26px,#332C85 52px)}
+.ed-shell button:focus-visible,.ed-head button:focus-visible,.ed-shell summary:focus-visible,.ed-window button:focus-visible,.ed-dock button:focus-visible{outline:2px solid #3DD6F5;outline-offset:2px}
+body[data-studio=true] main,body[data-studio=true] #view,body[data-studio=true] .ed-shell{background:#0A0D24}

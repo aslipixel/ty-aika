@@ -1,8 +1,8 @@
-/* ReelX look: Cloud iOS (the only theme). */
-:root{--bg:#F2F4F8;--surf:#FFFFFF;--field:#F2F4F8;--chip:#E8ECF4;--text:#0F172A;--muted:#56607A;--acc:#2F6BFF;--acc2:#2F6BFF;--on:#FFFFFF;--border:#DCE2EE;--grad:#2F6BFF;--font:'Manrope';--hfont:'Manrope';--htt:none;--r:14px;--rl:22px;color-scheme:light}
+/* ReelX look: Cloud iOS layout in the Midnight navy palette (the only theme). */
+:root{--bg:#0A0D24;--surf:rgba(255,255,255,.07);--field:rgba(10,13,36,.55);--chip:rgba(255,255,255,.08);--text:#F2F4FF;--muted:#A9B1D6;--acc:#8B7BFF;--acc2:#3DD6F5;--on:#0A0D24;--border:rgba(255,255,255,.14);--grad:linear-gradient(90deg,#8B7BFF,#3DD6F5);--font:'Manrope';--hfont:'Manrope';--htt:none;--r:14px;--rl:22px;color-scheme:dark}
 html{background:var(--bg)}
-html body{background:var(--bg);min-height:100vh}
-html option{background:#fff;color:var(--text)}
+html body{background:radial-gradient(circle at 12% 0%,#4B3BFF 0,transparent 42%),radial-gradient(circle at 100% 38%,#00A7E0 0,transparent 36%),var(--bg);background-attachment:fixed;min-height:100vh}
+html option{background:#141838;color:var(--text)}
 .rxVisuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html body{color:var(--text);font-family:var(--font),system-ui,sans-serif}
 html h1,html h2,html h3{font-family:var(--hfont),var(--font),system-ui,sans-serif;text-transform:var(--htt);letter-spacing:-.01em}
@@ -134,3 +134,36 @@ html .rxFeedTabs button{background:transparent;color:#fff;border:0}
 .rxFeedSpin{width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#2F6BFF;animation:rxSpin 1s linear infinite}
 @keyframes rxSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.rxFeedSpin{animation:none}}
+
+/* Navy palette over the iOS layout */
+html nav{background:rgba(17,21,58,.94);border-top-color:var(--border)}
+nav button.active,html nav button.active{color:var(--text)}
+nav button.active svg{stroke:var(--acc2)}
+nav button.rxNavPlus,html nav button.rxNavPlus{background:var(--grad);color:var(--on)}
+nav button.rxNavPlus svg{stroke:var(--on)}
+.rxLogo i{background:linear-gradient(135deg,#8B7BFF,#3DD6F5)}
+.rxLogo svg{fill:var(--on)}
+.rxBell,html .rxBell{background:rgba(255,255,255,.08);color:var(--text)}
+.rxCard,.rxTopList{background:var(--surf);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.rxTopRow,html .rxTopRow{background:transparent;border-bottom-color:rgba(255,255,255,.1);color:var(--text)}
+.rxTopRow.c0>span{background:linear-gradient(160deg,#8B7BFF,#4B3BC0)}
+.rxTopRow.c1>span{background:linear-gradient(160deg,#3DD6F5,#0B6E99)}
+.rxTopRow.c2>span{background:linear-gradient(160deg,#FF7AC8,#9A2A7A)}
+.rxTopRow>svg{stroke:#6E77A3}
+.rxGo,html .rxGo{color:var(--on)}
+.rxChips button,html .rxChips button{background:var(--chip);color:var(--text);border:1px solid var(--border)}
+.rxChips button[aria-pressed=true],html .rxChips button[aria-pressed=true]{background:var(--grad);color:var(--on);border-color:transparent}
+.rxTpl,html .rxTpl{color:#fff;border-color:var(--border)}
+.rxTpl span{background:rgba(10,13,36,.45)}
+.rxTpl.c0,html .rxTpl.c0{background:linear-gradient(160deg,#8B7BFF,#2A2470);color:#fff}
+.rxTpl.c1,html .rxTpl.c1{background:linear-gradient(160deg,#3DD6F5,#0E3E66);color:#fff}
+.rxTpl.c2,html .rxTpl.c2{background:linear-gradient(160deg,#FF7AC8,#4E1846);color:#fff}
+.rxDaily,html .rxDaily{background:var(--surf);color:var(--text)}
+.rxDaily i{background:rgba(139,123,255,.18)}
+.rxDaily i svg{stroke:var(--acc)}
+.rxDaily em{background:var(--grad)}
+.rxDaily em svg{fill:var(--on)}
+.rxFeed{background:#0A0D24}
+.rxFeedSlide{background:radial-gradient(circle at 20% 20%,#3A2FC0 0,transparent 45%),radial-gradient(circle at 90% 60%,#0B6E99 0,transparent 40%),#0A0D24}
+.rxFeedMake,html .rxFeedMake,.rxFeedBadge{background:var(--grad);color:var(--on)}
+.rxFeedSpin{border-top-color:var(--acc2)}
