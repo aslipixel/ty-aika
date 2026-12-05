@@ -13,6 +13,7 @@
    const d=await r.json().catch(()=>({}));
    if(token!==st.token)return;
    if(!r.ok)throw Error(d.error||('HTTP '+r.status));
+   if(!Array.isArray(d.items))throw Error('Тренды ещё не подключены на сервере.');
    st.data=d;
   }catch(e){if(token!==st.token)return;st.data=null;st.error=e.message==='Failed to fetch'?'Нет связи с сервером трендов.':e.message}
   st.loading=false;draw();
