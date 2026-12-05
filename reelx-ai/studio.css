@@ -189,3 +189,19 @@ body[data-studio=true] .ed-window button.ed-window-close{display:grid;place-item
 .ed-window .ed-auto-rail{min-width:0}
 .ed-window .ed-pane>label,.ed-window .ed-pane textarea{display:block;width:100%}
 .ed-window .ed-pane textarea{padding:9px 10px}
+
+@media (max-width:720px), (pointer:coarse) and (max-height:520px){
+ body[data-studio=true] #view{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+ body[data-studio=true] .ed-shell{height:auto;min-height:100%;align-content:start;grid-template-rows:auto auto;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+ .ed-stage{height:clamp(270px,64dvh,640px)}
+ .ed-timeline{padding:9px;gap:8px}
+ .ed-preview-tools button,.ed-timeline-top .ed-play,.ed-timeline-top .ed-scrub{min-height:44px}
+ .ed-timeline-top .ed-play{min-width:44px}
+ .ed-video-row{height:79px}
+ .ed-filmstrip button,.ed-filmstrip .ed-playhead{height:72px}
+ .ed-filmstrip button{min-width:108px}
+ .ed-filmstrip button span{font-size:12px;padding:2px 5px}
+ .ed-clip-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;scroll-margin-bottom:calc(16px + env(safe-area-inset-bottom))}
+ .ed-clip-tools button{min-width:0;width:100%;min-height:44px;padding:5px 3px;font-size:12px;line-height:1.2}
+ .ed-clip-tools .ed-clip-close{grid-column:span 2;color:#a1f2de}
+}
