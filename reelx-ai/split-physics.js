@@ -78,6 +78,32 @@
   }
  };
 
+
+ // 4. Sound membrane: a dot grid on a speaker that swells into a dome, then rings and standing waves.
+ const MEM=(()=>{const pts=[];const rings=34;for(let i=0;i<=rings;i++){const r=i/rings,n=Math.max(1,Math.round(r*150));for(let j=0;j<n;j++)pts.push([r,j/n*Math.PI*2])}return pts})();
+ function membrane(ctx,w,h,t){
+  ctx.fillStyle='#05060F';ctx.fillRect(0,0,w,h);
+  const R=Math.min(w*.42,h*.62),cx=w/2,cy=h*.56,tilt=.34;
+  // pedestal
+  const ped=ctx.createLinearGradient(0,cy,0,cy+R*.5);ped.addColorStop(0,'#1A1F33');ped.addColorStop(1,'#07080F');
+  ctx.fillStyle=ped;ctx.beginPath();ctx.ellipse(cx,cy+R*.16,R*1.12,R*1.12*tilt,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#0C0F1C';ctx.beginPath();ctx.ellipse(cx,cy+R*.05,R*1.06,R*1.06*tilt,0,0,Math.PI*2);ctx.fill();
+  // pattern changes every 6 seconds: dome, then more and more rings
+  const cycle=6,stage=Math.floor(t/cycle)%6,local=(t%cycle)/cycle,blend=Math.min(1,local*3);
+  const beat=.55+.45*Math.abs(Math.sin(t*Math.PI*1.6));
+  const k=[0,1.5,2.5,3.5,4.5,6][stage],amp=(stage===0?.32:.18+stage*.05)*beat;
+  const height=r=>{const dome=Math.cos(r*Math.PI/2)*.35*beat;if(!k)return dome;const wave=Math.cos(k*Math.PI*r-t*2.2)*(1-r*.35);return dome*(1-blend)+wave*amp*blend+(stage>3?Math.max(0,Math.sin(k*Math.PI*r))*.25*blend*beat:0)};
+  const size=Math.max(1.2,R*.011);
+  // back half first, then the front half, so the near dots sit on top
+  for(const front of [false,true])for(const [r,a] of MEM){
+   const sy=Math.sin(a);if((sy>0)!==front)continue;
+   const z=height(r),x=cx+Math.cos(a)*r*R,y=cy+sy*r*R*tilt-z*R*.9;
+   const m=Math.max(0,Math.min(1,(z+.25)/.7));
+   ctx.fillStyle='hsl('+(320-m*130+Math.sin(a+t*.4)*12)+',90%,'+(52+m*18)+'%)';ctx.fillRect(x,y,size,size);
+   // faint reflection on the floor
+   if(front&&r>.55){ctx.globalAlpha=.12;ctx.fillRect(x,cy+R*.62+(cy-y)*.25,size,size);ctx.globalAlpha=1}
+  }
+ }
  const KINDS={trail,escape,hexa},sims={};
  function at(kind,t){
   const k=KINDS[kind];let s=sims[kind];t+=WARM;
@@ -86,8 +112,9 @@
   if(steps>=12000)s.time=t;
   return s;
  }
- window.rxPhysicsKinds=[['trail','Шар в круге со следом'],['escape','Побег из колец'],['hexa','Шары в шестиугольнике']];
+ window.rxPhysicsKinds=[['membrane','Звуковая мембрана'],['trail','Шар в круге со следом'],['escape','Побег из колец'],['hexa','Шары в шестиугольнике']];
  window.rxPhysicsDraw=function(kind,ctx,w,h,t){
+  if(kind==='membrane'){ctx.save();membrane(ctx,w,h,t+WARM);ctx.restore();return true}
   if(!KINDS[kind])return false;
   ctx.save();ctx.fillStyle='#05060F';ctx.fillRect(0,0,w,h);
   const R=Math.min(w,h)*.44;KINDS[kind].draw(ctx,at(kind,t),w/2,h/2,R);ctx.restore();return true;
